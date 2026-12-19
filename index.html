@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080910" />
+  <meta name="description" content="Krishna Kowshik Gusiri — CSE Data Science student, developer and technology enthusiast." />
+  <title>Krishna Kowshik Gusiri | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="progress" id="progress"></div>
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="Kowshik home"><span class="brand-mark">K</span><span>kowshik<span class="accent">.</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact" class="nav-cta">Let's connect <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="pulse-dot"></span> OPEN TO INTERNSHIPS & OPPORTUNITIES</div>
+        <h1 class="reveal">Building ideas<br>into <span class="gradient-text">impact.</span></h1>
+        <p class="hero-intro reveal">Hey, I'm <strong>Krishna Kowshik Gusiri</strong> — a Computer Science student specialising in Data Science, passionate about solving problems through code, data and thoughtful technology.</p>
+        <div class="hero-actions reveal"><a class="btn btn-primary" href="#projects">Explore my work <span>↘</span></a><a class="btn btn-ghost" href="#contact">Get in touch <span>↗</span></a></div>
+        <div class="hero-meta reveal"><span><i class="meta-line"></i> INDIA · CSE / DATA SCIENCE</span><span>LEARN · BUILD · ITERATE</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Abstract animated portfolio graphic">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="hero-core"><span class="core-k">K</span><span class="core-caption">CREATIVE<br>DEVELOPER</span></div>
+        <span class="float-chip chip-python">Python</span><span class="float-chip chip-data">Data Science</span><span class="float-chip chip-java">Java</span><span class="float-chip chip-build">✳ Building</span>
+        <div class="art-glow"></div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="section-heading reveal"><span class="section-index">01 / ABOUT</span><h2>A curious mind.<br><span class="muted">A builder's mindset.</span></h2></div>
+      <div class="about-grid">
+        <div class="about-text reveal"><p class="lead">I'm a third-year <span class="accent">CSE (Data Science)</span> student at Pragati Engineering College, India.</p><p>I enjoy turning concepts into practical projects, exploring emerging technologies and continuously strengthening my programming foundations. I value curiosity, collaboration and learning by building.</p><p>My current focus is growing as a developer, contributing to meaningful projects and finding opportunities where I can learn while creating value.</p><a class="text-link" href="#contact">Let's build something useful <span>↗</span></a></div>
+        <div class="about-stats reveal"><div class="stat-card"><span class="stat-number">03<span>+</span></span><span class="stat-label">YEARS IN ENGINEERING</span></div><div class="stat-card"><span class="stat-number">08.9</span><span class="stat-label">CURRENT CGPA*</span></div><div class="stat-card"><span class="stat-number">∞</span><span class="stat-label">CURIOSITY TO LEARN</span></div><p class="stat-note">*CGPA as shared for the current resume profile. Update if your latest result has changed.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills"><div class="container">
+      <div class="section-heading reveal"><span class="section-index">02 / TOOLKIT</span><h2>Skills I work with<span class="accent">.</span></h2><p class="section-sub">A growing toolkit for developing, analysing and bringing ideas to life.</p></div>
+      <div class="skills-layout">
+        <div class="skill-group reveal"><div class="skill-group-head"><span class="skill-icon">⌘</span><div><h3>Programming</h3><p>Writing logic and solving problems</p></div></div><div class="skill-pills"><span>Python</span><span>Java</span><span>C</span><span>C++</span></div></div>
+        <div class="skill-group reveal"><div class="skill-group-head"><span class="skill-icon">▤</span><div><h3>Data & Databases</h3><p>Working with information</p></div></div><div class="skill-pills"><span>SQL</span><span>Excel</span><span>Data Science</span><span>Data Analysis</span></div></div>
+        <div class="skill-group reveal"><div class="skill-group-head"><span class="skill-icon">⌁</span><div><h3>Web Development</h3><p>Building for the browser</p></div></div><div class="skill-pills"><span>HTML</span><span>CSS</span><span>JavaScript basics</span><span>Web fundamentals</span></div></div>
+        <div class="skill-group reveal"><div class="skill-group-head"><span class="skill-icon">✳</span><div><h3>Professional</h3><p>How I approach the work</p></div></div><div class="skill-pills"><span>Problem solving</span><span>Team collaboration</span><span>Canva</span><span>Continuous learning</span></div></div>
+      </div>
+      <p class="skills-footnote reveal">Skill levels are intentionally not represented as percentages. They develop with practice and project experience.</p>
+    </div></section>
+
+    <section class="section container" id="projects">
+      <div class="section-heading reveal"><span class="section-index">03 / SELECTED WORK</span><h2>Ideas in <span class="gradient-text">action.</span></h2><p class="section-sub">A selection of academic, hackathon and concept-stage work. Project details can be expanded as each build progresses.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-featured reveal"><div class="project-top"><span class="project-type">01 / CURRENT PROJECT</span><span class="project-arrow">↗</span></div><div class="project-visual visual-attend"><div class="mock-window"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-title">Attend<span>IQ</span></div><div class="mock-bars"><b></b><b></b><b></b><b></b></div><div class="mock-circle">AI</div></div></div><h3>AttendIQ</h3><p>A project currently being developed. A dedicated space for its problem statement, implementation, technology stack and outcomes will be added as the build takes shape.</p><div class="tag-row"><span>Project</span><span>In progress</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span class="project-type">02 / IOT · AI</span><span class="project-arrow">↗</span></div><div class="project-visual visual-edge"><div class="radar"><i></i><i></i><i></i><b>◉</b></div></div><h3>Edge-AI Smart Perimeter</h3><p>An intrusion detection concept combining sensor inputs and an ESP32-based hub to support local alerts and reduce dependence on cloud connectivity.</p><div class="tag-row"><span>ESP32</span><span>Sensors</span><span>Edge AI</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span class="project-type">03 / SMART MOBILITY</span><span class="project-arrow">↗</span></div><div class="project-visual visual-parking"><div class="parking-grid"><span>P</span><span>P</span><span>P</span><span>P</span><span>P</span><span>P</span></div><div class="parking-label">SMART PARKING / ALLOCATION</div></div><h3>Smart Parking Allocation</h3><p>A concept focused on making parking-space discovery and allocation more organised through a digital solution.</p><div class="tag-row"><span>Problem solving</span><span>Web concept</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span class="project-type">04 / ANDROID · FIREBASE</span><span class="project-arrow">↗</span></div><div class="project-visual visual-safe"><div class="phone-shape"><div class="phone-notch"></div><div class="phone-check">✓</div><div class="phone-lines"><i></i><i></i><i></i></div></div></div><h3>SafeReturn Smart Classroom</h3><p>An Android app concept with Firebase and a dashboard for classroom attendance, silent-mode coordination and classroom monitoring workflows.</p><div class="tag-row"><span>Android</span><span>Firebase</span><span>Dashboard</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span class="project-type">05 / AGRI-TECH</span><span class="project-arrow">↗</span></div><div class="project-visual visual-hydro"><div class="hydro-stem">✳</div><div class="hydro-leaf leaf-a"></div><div class="hydro-leaf leaf-b"></div><div class="hydro-tank"></div></div><h3>HydroNest</h3><p>An AI-assisted hydroponics kit concept designed to support smarter growing decisions and accessible plant-care guidance.</p><div class="tag-row"><span>AI concept</span><span>Hydroponics</span></div></article>
+        <article class="project-card reveal"><div class="project-top"><span class="project-type">06 / SIH 2026</span><span class="project-arrow">↗</span></div><div class="project-visual visual-mine"><div class="mine-scan"><i></i><i></i><i></i><b>SCAN</b></div></div><h3>MINEGUARD</h3><p>A hackathon solution concept for monitoring iron-ore dumper haul roads using sensor-based scanning, a dashboard and route-planning ideas.</p><div class="tag-row"><span>SIH 2026</span><span>ESP32</span><span>IoT</span></div></article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="journey"><div class="container">
+      <div class="section-heading reveal"><span class="section-index">04 / JOURNEY</span><h2>Learning never <span class="muted">stops.</span></h2></div>
+      <div class="journey-grid">
+        <div class="timeline reveal"><div class="timeline-item"><span class="timeline-dot"></span><span class="timeline-date">2024 — PRESENT</span><h3>B.Tech · Computer Science & Engineering (Data Science)</h3><p>Pragati Engineering College, India · Third year</p></div><div class="timeline-item"><span class="timeline-dot"></span><span class="timeline-date">ONGOING</span><h3>Projects & practical learning</h3><p>Building academic and hackathon-oriented solutions across software, data, IoT and emerging technology.</p></div><div class="timeline-item"><span class="timeline-dot"></span><span class="timeline-date">COMMUNITY</span><h3>Greenary Club Coordinator</h3><p>Contributing to student activities and collaborative initiatives.</p></div></div>
+        <div class="milestones reveal"><div class="milestone"><span class="milestone-icon">⌘</span><div><h3>Hackathons & innovation</h3><p>Smart India Hackathon participant, Brainovision Hackathon, internal college hackathons and Hack With Hyderabad 3.0 participant.</p></div></div><div class="milestone"><span class="milestone-icon">✦</span><div><h3>Certifications</h3><p>Continuously completing technical learning and certification programmes. Add verified certificate names and links here.</p></div></div><div class="milestone"><span class="milestone-icon">◎</span><div><h3>Beyond code</h3><p>Interested in technology, music, collaborative learning and exploring new ideas.</p></div></div></div>
+      </div>
+    </div></section>
+
+    <section class="section container contact-section" id="contact">
+      <div class="contact-panel reveal"><div class="contact-orb"></div><span class="section-index">05 / CONTACT</span><h2>Have an idea?<br><span class="gradient-text">Let's make it real.</span></h2><p>I'm interested in learning opportunities, internships, collaborations and meaningful projects. Feel free to reach out.</p><a class="btn btn-primary" href="mailto:YOUR_EMAIL@example.com" id="emailLink">Say hello <span>↗</span></a><div class="social-links"><a href="https://www.linkedin.com/in/gusiri-krishna-kowshik/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#home">Back to top ↑</a></div><p class="edit-note">Before publishing: replace the email placeholder and add your GitHub profile URL.</p></div>
+    </section>
+  </main>
+  <footer class="footer container"><a class="brand" href="#home"><span class="brand-mark">K</span><span>kowshik<span class="accent">.</span></span></a><span>Designed & built with curiosity.</span><span>© <span id="year"></span> Krishna Kowshik Gusiri</span></footer>
+</body>
+</html>
