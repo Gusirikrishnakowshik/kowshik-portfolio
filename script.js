@@ -4,7 +4,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 /* =========================================================
    GUSIRI KRISHNA KOWSHIK
    CINEMATIC 3D SPACE PORTFOLIO
-   INFINITE-FEELING GALAXY ZOOM EDITION
+   360 DEGREE GALAXY EXPLORATION EDITION
 ========================================================= */
 
 const $ = selector => document.querySelector(selector);
@@ -18,7 +18,9 @@ const flightLabel = $("#flight-label");
 const heroCopy = $(".hero-copy");
 const toast = $(".toast");
 
-if (!canvas) throw new Error("Canvas #space not found. Check index.html.");
+if (!canvas) {
+    throw new Error("Canvas #space not found. Check index.html.");
+}
 
 /* =========================================================
    PORTFOLIO DATA
@@ -617,7 +619,7 @@ addNebula([0, 24, -100], 80, "#1a8aff", 0.15);
 addNebula([-5, -28, -60], 55, "#8a38d9", 0.13);
 
 /* =========================================================
-   CAMERA AND CONTINUOUS ZOOM
+   360 DEGREE CAMERA ORBIT + CONTINUOUS ZOOM
 ========================================================= */
 
 let activePlanet = null;
@@ -626,41 +628,47 @@ let flight = null;
 const initialLookAt = new THREE.Vector3(0, 0, -15);
 const currentLookAt = initialLookAt.clone();
 
-const initialViewDirection = new THREE.Vector3(0, 8, 70).normalize();
+const initialOffset = camera.position.clone().sub(initialLookAt);
+const initialSpherical = new THREE.Spherical().setFromVector3(initialOffset);
 
-/*
-   ZOOM DISTANCE:
-   There is no maximum zoom-out value.
-   The lower limit only prevents the camera entering
-   an unstable zero-distance position.
-*/
+let orbitTheta = initialSpherical.theta;
+let orbitPhi = initialSpherical.phi;
 
-let zoomDistance = camera.position.distanceTo(initialLookAt);
+let targetTheta = orbitTheta;
+let targetPhi = orbitPhi;
+
+let zoomDistance = initialSpherical.radius;
 let zoomTarget = zoomDistance;
 
 const MIN_ZOOM_DISTANCE = 0.8;
 const ZOOM_SENSITIVITY = 0.0015;
+const ORBIT_SENSITIVITY = 0.005;
+
+/* =========================================================
+   FREE CAMERA MOVEMENT
+========================================================= */
 
 function updateFreeZoom() {
     if (activePlanet || flight) return;
 
     zoomDistance += (zoomTarget - zoomDistance) * 0.075;
 
-    camera.position.copy(currentLookAt).addScaledVector(
-        initialViewDirection,
-        zoomDistance
+    orbitTheta += (targetTheta - orbitTheta) * 0.12;
+    orbitPhi += (targetPhi - orbitPhi) * 0.12;
+
+    const offset = new THREE.Vector3().setFromSphericalCoords(
+        zoomDistance,
+        orbitPhi,
+        orbitTheta
     );
 
+    camera.position.copy(currentLookAt).add(offset);
     camera.lookAt(currentLookAt);
 }
 
-/*
-   Exponential zoom:
-   Scrolling outward multiplies the distance.
-   Scrolling inward divides the distance.
-
-   There is deliberately NO maximum distance.
-*/
+/* =========================================================
+   INFINITE-FEELING EXPONENTIAL ZOOM
+========================================================= */
 
 canvas.addEventListener("wheel", event => {
     if (activePlanet || flight) return;
@@ -699,7 +707,8 @@ function startCameraFlight(definition) {
 
     activePlanet = definition;
 
-    const target = group.position.clone();
+    const target = new THREE.Vector3();
+    group.getWorldPosition(target);
 
     const direction = new THREE.Vector3(0.16, 0.10, 1).normalize();
 
@@ -783,7 +792,20 @@ function updateCameraFlight() {
         if (wasReturning) {
             activePlanet = null;
 
-            zoomDistance = camera.position.distanceTo(currentLookAt);
+            currentLookAt.copy(initialLookAt);
+
+            const returnOffset = camera.position.clone().sub(initialLookAt);
+
+            const returnSpherical = new THREE.Spherical()
+                .setFromVector3(returnOffset);
+
+            orbitTheta = returnSpherical.theta;
+            orbitPhi = returnSpherical.phi;
+
+            targetTheta = orbitTheta;
+            targetPhi = orbitPhi;
+
+            zoomDistance = returnSpherical.radius;
             zoomTarget = zoomDistance;
 
             heroCopy?.classList.remove("hidden");
@@ -1078,6 +1100,7 @@ $("#explore-btn")?.addEventListener("click", () => {
 $("#close-panel")?.addEventListener("click", returnToGalaxy);
 
 /* Project card interaction */
+
 panelContent?.addEventListener("click", event => {
     const card = event.target.closest("[data-project]");
     if (card) showProjectDetail(Number(card.dataset.project));
@@ -1094,36 +1117,61 @@ panelContent?.addEventListener("keydown", event => {
 });
 
 /* =========================================================
-   PLANET RAYCASTING AND DRAGGING
+   TRUE 360 DEGREE CAMERA ORBIT
 ========================================================= */
 
 let pointerDown = false;
 let dragged = false;
+
 let previousMouseX = 0;
 let previousMouseY = 0;
 
+let pointerStartX = 0;
+let pointerStartY = 0;
+
+canvas.style.touchAction = "none";
+
 canvas.addEventListener("pointerdown", event => {
+    if (activePlanet || flight) return;
+
     pointerDown = true;
     dragged = false;
+
     previousMouseX = event.clientX;
     previousMouseY = event.clientY;
+
+    pointerStartX = event.clientX;
+    pointerStartY = event.clientY;
+
+    if (canvas.setPointerCapture) {
+        canvas.setPointerCapture(event.pointerId);
+    }
 });
 
 canvas.addEventListener("pointermove", event => {
     const dx = event.clientX - previousMouseX;
     const dy = event.clientY - previousMouseY;
 
-    if (pointerDown && (Math.abs(dx) > 3 || Math.abs(dy) > 3)) {
-        dragged = true;
+    if (pointerDown && !activePlanet && !flight) {
+        const totalMovement = Math.hypot(
+            event.clientX - pointerStartX,
+            event.clientY - pointerStartY
+        );
 
-        if (!activePlanet && !flight) {
-            planetGroup.rotation.y += dx * 0.002;
-            planetGroup.rotation.x += dy * 0.001;
+        if (totalMovement > 5) {
+            dragged = true;
 
-            planetGroup.rotation.x = THREE.MathUtils.clamp(
-                planetGroup.rotation.x,
-                -0.28,
-                0.28
+            // Unlimited horizontal rotation
+            targetTheta -= dx * ORBIT_SENSITIVITY;
+
+            // Vertical camera orbit
+            targetPhi += dy * ORBIT_SENSITIVITY;
+
+            // Prevent camera flipping at the poles
+            targetPhi = THREE.MathUtils.clamp(
+                targetPhi,
+                0.02,
+                Math.PI - 0.02
             );
         }
     }
@@ -1135,11 +1183,22 @@ canvas.addEventListener("pointermove", event => {
     pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
 });
 
-canvas.addEventListener("pointerup", () => {
+function stopOrbitPointer(event) {
     pointerDown = false;
-});
 
-canvas.addEventListener("pointerleave", () => {
+    if (
+        event &&
+        canvas.hasPointerCapture &&
+        canvas.hasPointerCapture(event.pointerId)
+    ) {
+        canvas.releasePointerCapture(event.pointerId);
+    }
+}
+
+canvas.addEventListener("pointerup", stopOrbitPointer);
+canvas.addEventListener("pointercancel", stopOrbitPointer);
+
+canvas.addEventListener("lostpointercapture", () => {
     pointerDown = false;
 });
 
@@ -1382,4 +1441,5 @@ animate();
 console.log("Space portfolio initialized.");
 console.log("Five planets loaded.");
 console.log("Six certification entries loaded.");
+console.log("360-degree camera orbit enabled.");
 console.log("Continuous exponential zoom enabled.");
