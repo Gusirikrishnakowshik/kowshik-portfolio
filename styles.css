@@ -1338,3 +1338,69 @@ body.reduce-motion *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
 }
+
+/* =========================================
+   360-DEGREE CAMERA ORBIT FIX
+========================================= */
+
+/* Allow the Three.js canvas to receive mouse
+   and touch interactions */
+#space {
+    pointer-events: auto !important;
+    touch-action: none;
+    cursor: grab;
+}
+
+/* Show a grabbing cursor while dragging */
+#space:active {
+    cursor: grabbing;
+}
+
+/* Keep decorative and layout layers transparent
+   to mouse interaction */
+.grain,
+body::after,
+#meteor-canvas,
+.flight-overlay,
+.toast {
+    pointer-events: none !important;
+}
+
+/* Let the canvas receive events through the
+   home screen's non-interactive areas */
+.home-ui {
+    pointer-events: none !important;
+}
+
+/* Keep actual navigation controls clickable */
+.planet-nav {
+    pointer-events: auto !important;
+}
+
+.planet-nav button {
+    pointer-events: auto !important;
+}
+
+/* Keep the explore button clickable */
+.hero-copy {
+    pointer-events: none !important;
+}
+
+.hero-copy button {
+    pointer-events: auto !important;
+}
+
+/* Keep the top navigation buttons clickable */
+.topbar {
+    pointer-events: none !important;
+}
+
+.topbar a,
+.topbar button {
+    pointer-events: auto !important;
+}
+
+/* Keep planet content interactive when opened */
+.planet-panel.open {
+    pointer-events: auto !important;
+}
