@@ -1,18 +1,35 @@
+
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+/* =========================================================
+   GUSIRI KRISHNA KOWSHIK — CINEMATIC SPACE PORTFOLIO
+   ========================================================= */
 
 const canvas = document.querySelector("#space");
 
-if (!canvas) {
-  throw new Error('Canvas element "#space" was not found.');
+if (!(canvas instanceof HTMLCanvasElement)) {
+  throw new Error('The element "#space" must be a canvas.');
 }
 
-// --------------------------------------------------
-// PORTFOLIO INFORMATION
-// --------------------------------------------------
+const $ = (selector) => document.querySelector(selector);
+
+const panel = $("#planet-panel");
+const panelIndex = $("#panel-index");
+const panelContent = $("#panel-content");
+const closePanel = $("#close-panel");
+const heroCopy = $(".hero-copy");
+const planetHint = $("#planet-hint");
+const flightOverlay = $("#flight-overlay");
+const flightLabel = $("#flight-label");
+const toast = $("#toast");
+const motionToggle = $("#motion-toggle");
+const exploreButton = $("#explore-btn");
+
+/* =========================================================
+   PORTFOLIO INFORMATION
+   ========================================================= */
 
 const portfolio = {
-  name: "Gusiri Krishna Kowshik",
-
   planets: [
     {
       id: "projects",
@@ -21,36 +38,30 @@ const portfolio = {
       color: 0x39bfff,
       position: [-24, 3, -8],
       radius: 5.2,
-      description: "My project universe",
+      description: "Ideas transformed into experiments, concepts and technology-driven solutions.",
       items: [
         {
           title: "AttendIQ",
-          description:
-            "An intelligent attendance management concept using face recognition, classroom-wide attendance, and teacher-reviewed individual attendance."
+          description: "An intelligent attendance management concept using face recognition, classroom-wide attendance and teacher-reviewed individual attendance. Individual student searches are scoped to the assigned section."
         },
         {
           title: "MINEGUARD",
-          description:
-            "An IoT-based mining safety concept focused on iron-ore dumper haul roads."
+          description: "An IoT-based mining safety concept focused on iron-ore dumper haul roads."
         },
         {
           title: "HydroNest",
-          description:
-            "An AI-assisted hydroponics concept for smarter plant growth."
+          description: "An AI-assisted hydroponics concept for smarter plant growth."
         },
         {
           title: "SafeReturn Smart Classroom",
-          description:
-            "An Android and Firebase-based smart classroom solution."
+          description: "An Android and Firebase-based smart classroom solution."
         },
         {
           title: "Smart Parking Allocation",
-          description:
-            "A smart parking allocation concept."
+          description: "A smart parking allocation concept designed to improve parking management."
         }
       ]
     },
-
     {
       id: "skills",
       name: "Skills",
@@ -58,7 +69,7 @@ const portfolio = {
       color: 0xffa43b,
       position: [-12, -5, -35],
       radius: 4.5,
-      description: "My technical skill set",
+      description: "The technologies and concepts I explore and use while learning and building.",
       items: [
         { title: "Programming", description: "Java, Python and C." },
         { title: "Web Development", description: "HTML and web fundamentals." },
@@ -67,7 +78,6 @@ const portfolio = {
         { title: "Tools", description: "Excel and beginner-level Power BI." }
       ]
     },
-
     {
       id: "education",
       name: "Education",
@@ -75,23 +85,16 @@ const portfolio = {
       color: 0x8b72ff,
       position: [13, 5, -43],
       radius: 5,
-      description: "My educational background",
+      description: "My academic journey and educational milestones.",
       items: [
         {
           title: "B.Tech – CSE (Data Science)",
           description: "Pragati Engineering College · Started in 2024."
         },
-        {
-          title: "Intermediate",
-          description: "95.9%"
-        },
-        {
-          title: "10th Standard",
-          description: "94%"
-        }
+        { title: "Intermediate", description: "95.9%." },
+        { title: "10th Standard", description: "94%." }
       ]
     },
-
     {
       id: "achievements",
       name: "Achievements",
@@ -99,7 +102,7 @@ const portfolio = {
       color: 0xffd84a,
       position: [29, -3, -15],
       radius: 4.8,
-      description: "My achievements",
+      description: "Experiences, competitions and milestones along my journey.",
       items: [
         {
           title: "E Datum 2K26 – Data Vishleshana",
@@ -111,8 +114,7 @@ const portfolio = {
         },
         {
           title: "Hackathons",
-          description:
-            "Smart India Hackathon, Brainovision Hackathon, Hack With Hyderabad 3.0 and internal college hackathons."
+          description: "Smart India Hackathon, Brainovision Hackathon, Hack With Hyderabad 3.0 and internal college hackathons."
         },
         {
           title: "Greenary Club",
@@ -120,7 +122,6 @@ const portfolio = {
         }
       ]
     },
-
     {
       id: "certifications",
       name: "Certifications",
@@ -128,7 +129,7 @@ const portfolio = {
       color: 0x48e5b5,
       position: [37, 7, -48],
       radius: 4.3,
-      description: "My certifications",
+      description: "Courses and certifications that support my continuous learning.",
       items: [
         {
           title: "NPTEL Programming in Java",
@@ -147,19 +148,19 @@ const portfolio = {
   ]
 };
 
-// --------------------------------------------------
-// THREE.JS SCENE
-// --------------------------------------------------
+/* =========================================================
+   THREE.JS SCENE
+   ========================================================= */
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02030b);
-scene.fog = new THREE.FogExp2(0x02030b, 0.0018);
+scene.fog = new THREE.FogExp2(0x02030b, 0.0008);
 
 const camera = new THREE.PerspectiveCamera(
-  60,
+  58,
   window.innerWidth / window.innerHeight,
   0.1,
-  1500
+  1800
 );
 
 camera.position.set(0, 8, 55);
@@ -171,52 +172,82 @@ const renderer = new THREE.WebGLRenderer({
   powerPreference: "high-performance"
 });
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
+renderer.toneMappingExposure = 1.35;
 
-// --------------------------------------------------
-// LIGHTING
-// --------------------------------------------------
+renderer.setClearColor(0x02030b, 1);
 
-scene.add(new THREE.AmbientLight(0x6476aa, 0.55));
+/* =========================================================
+   LIGHTING
+   ========================================================= */
 
-const sunLight = new THREE.PointLight(0xffd6a0, 1800, 400);
+scene.add(new THREE.AmbientLight(0x6677aa, 0.8));
+
+const sunLight = new THREE.PointLight(0xffd5a0, 1800, 500, 1.6);
 sunLight.position.set(0, 12, 8);
 scene.add(sunLight);
 
-const blueLight = new THREE.PointLight(0x367cff, 500, 250);
+const blueLight = new THREE.PointLight(0x367cff, 850, 320, 1.5);
 blueLight.position.set(-35, 20, -35);
 scene.add(blueLight);
 
-const purpleLight = new THREE.PointLight(0x9c55ff, 600, 250);
+const purpleLight = new THREE.PointLight(0x9c55ff, 850, 350, 1.5);
 purpleLight.position.set(35, -10, -40);
 scene.add(purpleLight);
 
-// --------------------------------------------------
-// STAR FIELD
-// --------------------------------------------------
+/* =========================================================
+   SEEDED RANDOM GENERATOR
+   ========================================================= */
 
-function createStars(count, spread, size, opacity) {
+function seededRandom(seed) {
+  let value = seed >>> 0;
+
+  return function () {
+    value = (value * 1664525 + 1013904223) >>> 0;
+    return value / 4294967296;
+  };
+}
+
+/* =========================================================
+   STAR FIELD
+   ========================================================= */
+
+function createStars(count, spread, size, opacity, seed) {
+  const random = seededRandom(seed);
   const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
 
   for (let i = 0; i < count; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * spread;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * spread;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * spread;
+    positions[i * 3] = (random() - 0.5) * spread;
+    positions[i * 3 + 1] = (random() - 0.5) * spread;
+    positions[i * 3 + 2] = (random() - 0.5) * spread;
+
+    const brightness = 0.65 + random() * 0.35;
+
+    colors[i * 3] = brightness * (0.75 + random() * 0.25);
+    colors[i * 3 + 1] = brightness * (0.8 + random() * 0.2);
+    colors[i * 3 + 2] = brightness;
   }
 
   const geometry = new THREE.BufferGeometry();
+
   geometry.setAttribute(
     "position",
     new THREE.BufferAttribute(positions, 3)
   );
 
+  geometry.setAttribute(
+    "color",
+    new THREE.BufferAttribute(colors, 3)
+  );
+
   const material = new THREE.PointsMaterial({
     color: 0xffffff,
     size,
+    vertexColors: true,
     transparent: true,
     opacity,
     sizeAttenuation: true,
@@ -230,94 +261,184 @@ function createStars(count, spread, size, opacity) {
 }
 
 const starLayers = [
-  createStars(12000, 900, 0.55, 0.9),
-  createStars(6000, 650, 0.9, 0.7),
-  createStars(1800, 450, 1.5, 0.85)
+  createStars(16000, 1100, 0.55, 0.9, 11),
+  createStars(7000, 800, 0.9, 0.75, 22),
+  createStars(2200, 500, 1.5, 0.9, 33)
 ];
 
-// --------------------------------------------------
-// PROCEDURAL NEBULA
-// --------------------------------------------------
+/* =========================================================
+   NEBULA CLOUD TEXTURES
+   ========================================================= */
 
-function createNebula(color, x, y, z, scale, opacity) {
-  const geometry = new THREE.PlaneGeometry(1, 1);
+function createNebulaTexture(colorA, colorB) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 512;
+
+  const ctx = c.getContext("2d");
+
+  const gradient = ctx.createRadialGradient(
+    256, 256, 10,
+    256, 256, 250
+  );
+
+  gradient.addColorStop(0, colorA);
+  gradient.addColorStop(0.28, colorB);
+  gradient.addColorStop(0.65, "rgba(50,70,170,0.12)");
+  gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 512, 512);
+
+  for (let i = 0; i < 90; i++) {
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
+    const radius = 10 + Math.random() * 55;
+
+    const cloud = ctx.createRadialGradient(
+      x, y, 0,
+      x, y, radius
+    );
+
+    cloud.addColorStop(0, "rgba(190,180,255,0.10)");
+    cloud.addColorStop(1, "rgba(80,80,180,0)");
+
+    ctx.fillStyle = cloud;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  return texture;
+}
+
+function createNebula(x, y, z, scale, colorA, colorB, rotation) {
+  const texture = createNebulaTexture(colorA, colorB);
 
   const material = new THREE.MeshBasicMaterial({
-    color,
+    map: texture,
     transparent: true,
-    opacity,
+    opacity: 0.8,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide
   });
 
-  const nebula = new THREE.Mesh(geometry, material);
-  nebula.position.set(x, y, z);
-  nebula.scale.set(scale, scale * 0.55, 1);
-  scene.add(nebula);
+  const cloud = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    material
+  );
 
-  return nebula;
+  cloud.position.set(x, y, z);
+  cloud.scale.set(scale, scale * 0.7, 1);
+  cloud.rotation.z = rotation;
+
+  scene.add(cloud);
+
+  return cloud;
 }
 
 const nebulaLayers = [
-  createNebula(0x352078, -30, 12, -100, 110, 0.16),
-  createNebula(0x123b8a, 35, -15, -130, 140, 0.13),
-  createNebula(0x7b236e, 0, 35, -160, 160, 0.10),
-  createNebula(0x174f78, -65, -30, -140, 100, 0.12)
+  createNebula(-40, 18, -110, 145, "rgba(100,50,220,0.8)", "rgba(40,100,220,0.5)", 0.3),
+  createNebula(42, -15, -145, 175, "rgba(30,130,255,0.7)", "rgba(70,50,200,0.4)", -0.4),
+  createNebula(0, 38, -175, 190, "rgba(180,55,180,0.6)", "rgba(90,40,180,0.4)", 0.2),
+  createNebula(-70, -30, -150, 120, "rgba(30,180,200,0.5)", "rgba(30,80,180,0.4)", -0.2)
 ];
 
-// --------------------------------------------------
-// PROCEDURAL PLANET TEXTURES
-// --------------------------------------------------
+/* =========================================================
+   PROCEDURAL PLANET SURFACES
+   ========================================================= */
 
-function createPlanetTexture(baseColor, seed = 1) {
-  const width = 2048;
-  const height = 1024;
+function createPlanetTexture(baseColor, seed) {
+  const width = 1024;
+  const height = 512;
 
+  const random = seededRandom(seed);
   const textureCanvas = document.createElement("canvas");
+
   textureCanvas.width = width;
   textureCanvas.height = height;
 
-  const context = textureCanvas.getContext("2d");
-
-  const image = context.createImageData(width, height);
+  const ctx = textureCanvas.getContext("2d");
+  const image = ctx.createImageData(width, height);
   const data = image.data;
 
   const base = new THREE.Color(baseColor);
 
+  const offsetA = random() * 20;
+  const offsetB = random() * 20;
+  const offsetC = random() * 20;
+
   for (let y = 0; y < height; y++) {
+    const v = y / height;
+
     for (let x = 0; x < width; x++) {
-      const wave1 = Math.sin(
-        (x * 0.008 + y * 0.004 + seed) * 2
-      );
+      const u = x / width;
 
-      const wave2 = Math.sin(
-        (x * 0.017 - y * 0.009 + seed * 3) * 3
-      );
+      const n1 = Math.sin(u * 22 + offsetA) *
+        Math.cos(v * 15 + offsetB);
 
-      const wave3 = Math.sin(
-        (x * 0.003 + y * 0.014 + seed * 5) * 4
-      );
+      const n2 = Math.sin(u * 57 + v * 31 + offsetB) *
+        Math.cos(v * 42 - u * 19);
 
-      const noise = Math.random() * 0.25;
+      const n3 = Math.sin(u * 115 + offsetC) *
+        Math.cos(v * 91 + offsetA);
 
-      const variation =
-        0.72 +
-        wave1 * 0.10 +
-        wave2 * 0.07 +
-        wave3 * 0.06 +
-        noise;
+      const n4 = Math.sin(u * 260 + v * 210 + offsetB) *
+        Math.cos(v * 180 - u * 120);
+
+      const terrain =
+        n1 * 0.38 +
+        n2 * 0.26 +
+        n3 * 0.16 +
+        n4 * 0.08 +
+        (random() - 0.5) * 0.22;
+
+      const polar = Math.abs(v - 0.5) * 2;
+      const shade = 0.65 + terrain * 0.5 - polar * 0.09;
 
       const index = (y * width + x) * 4;
 
-      data[index] = Math.min(255, base.r * 255 * variation);
-      data[index + 1] = Math.min(255, base.g * 255 * variation);
-      data[index + 2] = Math.min(255, base.b * 255 * variation);
+      data[index] = Math.max(
+        0,
+        Math.min(255, base.r * 255 * shade)
+      );
+
+      data[index + 1] = Math.max(
+        0,
+        Math.min(255, base.g * 255 * shade)
+      );
+
+      data[index + 2] = Math.max(
+        0,
+        Math.min(255, base.b * 255 * shade)
+      );
+
       data[index + 3] = 255;
     }
   }
 
-  context.putImageData(image, 0, 0);
+  ctx.putImageData(image, 0, 0);
+
+  // Add surface streaks and natural-looking details.
+  for (let i = 0; i < 150; i++) {
+    const x = random() * width;
+    const y = random() * height;
+    const length = 5 + random() * 65;
+
+    ctx.strokeStyle = random() > 0.5
+      ? "rgba(255,255,255,0.035)"
+      : "rgba(0,0,0,0.045)";
+
+    ctx.lineWidth = 1 + random() * 4;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + length, y + (random() - 0.5) * 12);
+    ctx.stroke();
+  }
 
   const texture = new THREE.CanvasTexture(textureCanvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -326,76 +447,102 @@ function createPlanetTexture(baseColor, seed = 1) {
   return texture;
 }
 
-// --------------------------------------------------
-// PLANET MATERIALS
-// --------------------------------------------------
+/* =========================================================
+   ATMOSPHERE SHADER
+   ========================================================= */
 
-function createPlanetMaterial(color, seed) {
-  const texture = createPlanetTexture(color, seed);
-
-  return new THREE.MeshStandardMaterial({
-    map: texture,
-    roughness: 0.88,
-    metalness: 0.02
-  });
-}
-// --------------------------------------------------
-// PLANET CREATION
-// --------------------------------------------------
-
-const planetMeshes = [];
-const planetGroups = [];
-
-function createAtmosphere(radius, color, opacity) {
+function createAtmosphere(radius, color) {
   const geometry = new THREE.SphereGeometry(
-    radius * 1.08,
+    radius * 1.12,
     96,
     96
   );
 
-  const material = new THREE.MeshBasicMaterial({
-    color,
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      glowColor: {
+        value: new THREE.Color(color)
+      }
+    },
+
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vViewPosition;
+
+      void main() {
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewPosition = -mvPosition.xyz;
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+
+    fragmentShader: `
+      uniform vec3 glowColor;
+      varying vec3 vNormal;
+      varying vec3 vViewPosition;
+
+      void main() {
+        vec3 viewDirection = normalize(vViewPosition);
+        float intensity = pow(
+          1.0 - max(dot(normalize(vNormal), viewDirection), 0.0),
+          2.4
+        );
+
+        gl_FragColor = vec4(
+          glowColor,
+          intensity * 0.65
+        );
+      }
+    `,
+
     transparent: true,
-    opacity,
-    side: THREE.BackSide,
     blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
     depthWrite: false
   });
 
   return new THREE.Mesh(geometry, material);
 }
 
+/* =========================================================
+   PLANET RINGS
+   ========================================================= */
+
 function createPlanetRing(radius, color) {
   const geometry = new THREE.RingGeometry(
     radius * 1.35,
     radius * 2.05,
-    160
+    180
   );
 
   const material = new THREE.MeshStandardMaterial({
     color,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: 0.72,
-    roughness: 0.8,
-    metalness: 0.2
+    opacity: 0.68,
+    roughness: 0.9,
+    metalness: 0.25
   });
 
   const ring = new THREE.Mesh(geometry, material);
-  ring.rotation.x = Math.PI / 2.4;
+  ring.rotation.x = Math.PI / 2.35;
+  ring.rotation.y = 0.12;
 
   return ring;
 }
 
+/* =========================================================
+   PLANET CREATION
+   ========================================================= */
+
+const planetMeshes = [];
+const planetGroups = [];
+
 function createPlanet(info, index) {
   const group = new THREE.Group();
 
-  group.position.set(
-    info.position[0],
-    info.position[1],
-    info.position[2]
-  );
-
+  group.position.set(...info.position);
   scene.add(group);
 
   const geometry = new THREE.SphereGeometry(
@@ -404,74 +551,70 @@ function createPlanet(info, index) {
     128
   );
 
-  const material = createPlanetMaterial(
+  const texture = createPlanetTexture(
     info.color,
-    index + 1
+    index + 100
   );
 
-  const planet = new THREE.Mesh(geometry, material);
+  const material = new THREE.MeshStandardMaterial({
+    map: texture,
+    bumpMap: texture,
+    bumpScale: 0.12,
+    roughness: 0.88,
+    metalness: 0.025
+  });
 
+  const planet = new THREE.Mesh(geometry, material);
   planet.rotation.z = 0.08;
   group.add(planet);
 
-  // Atmosphere
-  const atmosphere = createAtmosphere(
-    info.radius,
-    info.color,
-    0.18
+  // Atmospheric halo.
+  group.add(
+    createAtmosphere(info.radius, info.color)
   );
 
-  group.add(atmosphere);
-
-  // Second atmospheric glow
-  const outerGlow = createAtmosphere(
-    info.radius * 1.1,
-    info.color,
-    0.07
+  // Outer atmospheric glow.
+  const outerGlow = new THREE.Mesh(
+    new THREE.SphereGeometry(info.radius * 1.19, 64, 64),
+    new THREE.MeshBasicMaterial({
+      color: info.color,
+      transparent: true,
+      opacity: 0.035,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
   );
 
   group.add(outerGlow);
 
-  // Rings for selected planets
-  if (index === 1 || index === 3 || index === 4) {
-    const ring = createPlanetRing(
-      info.radius,
-      info.color
-    );
-
-    group.add(ring);
+  // Planet rings.
+  if ([1, 3, 4].includes(index)) {
+    group.add(createPlanetRing(info.radius, info.color));
   }
 
-  // Small orbiting moon
-  if (index === 0 || index === 2 || index === 4) {
-    const moonGeometry = new THREE.SphereGeometry(
-      info.radius * 0.16,
-      32,
-      32
-    );
-
-    const moonMaterial = new THREE.MeshStandardMaterial({
-      color: 0xb9bdca,
-      roughness: 1
-    });
-
+  // Orbiting moon.
+  if ([0, 2, 4].includes(index)) {
     const moon = new THREE.Mesh(
-      moonGeometry,
-      moonMaterial
+      new THREE.SphereGeometry(info.radius * 0.16, 48, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0xb9bdca,
+        roughness: 1
+      })
     );
+
+    moon.userData.orbitRadius = info.radius * 1.8;
+    moon.userData.orbitSpeed = 0.35 + index * 0.1;
+    moon.userData.orbitAngle = Math.random() * Math.PI * 2;
+    moon.userData.isMoon = true;
 
     moon.position.set(
-      info.radius * 1.8,
+      moon.userData.orbitRadius,
       info.radius * 0.3,
       0
     );
 
     group.add(moon);
-
-    moon.userData.orbitRadius = info.radius * 1.8;
-    moon.userData.orbitSpeed = 0.5 + index * 0.15;
-    moon.userData.orbitAngle = Math.random() * Math.PI * 2;
-    moon.userData.isMoon = true;
   }
 
   planet.userData.planetInfo = info;
@@ -483,24 +626,22 @@ function createPlanet(info, index) {
   return group;
 }
 
-portfolio.planets.forEach((planet, index) => {
-  createPlanet(planet, index);
-});
+portfolio.planets.forEach(createPlanet);
 
-// --------------------------------------------------
-// ORBIT PATHS
-// --------------------------------------------------
+/* =========================================================
+   ORBIT PATHS
+   ========================================================= */
 
 function createOrbit(info) {
   const points = [];
 
   const radius = Math.sqrt(
-    info.position[0] * info.position[0] +
-    info.position[2] * info.position[2]
+    info.position[0] ** 2 +
+    info.position[2] ** 2
   );
 
-  for (let i = 0; i <= 180; i++) {
-    const angle = (i / 180) * Math.PI * 2;
+  for (let i = 0; i <= 240; i++) {
+    const angle = (i / 240) * Math.PI * 2;
 
     points.push(
       new THREE.Vector3(
@@ -511,40 +652,29 @@ function createOrbit(info) {
     );
   }
 
-  const geometry = new THREE.BufferGeometry().setFromPoints(
-    points
-  );
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
   const material = new THREE.LineBasicMaterial({
     color: info.color,
     transparent: true,
-    opacity: 0.18
+    opacity: 0.2
   });
 
   const orbit = new THREE.Line(geometry, material);
-
   scene.add(orbit);
 }
 
 portfolio.planets.forEach(createOrbit);
 
-// --------------------------------------------------
-// CENTRAL GALACTIC STAR
-// --------------------------------------------------
-
-const centralGeometry = new THREE.SphereGeometry(
-  3.8,
-  64,
-  64
-);
-
-const centralMaterial = new THREE.MeshBasicMaterial({
-  color: 0xffd49a
-});
+/* =========================================================
+   CENTRAL GALACTIC CORE
+   ========================================================= */
 
 const centralStar = new THREE.Mesh(
-  centralGeometry,
-  centralMaterial
+  new THREE.SphereGeometry(3.8, 96, 96),
+  new THREE.MeshBasicMaterial({
+    color: 0xffd49a
+  })
 );
 
 centralStar.position.set(0, 0, -12);
@@ -553,51 +683,82 @@ scene.add(centralStar);
 const centralGlow = new THREE.PointLight(
   0xffa94d,
   2500,
-  180
+  220
 );
 
 centralGlow.position.copy(centralStar.position);
 scene.add(centralGlow);
 
-// --------------------------------------------------
-// DISTANT GALAXY PARTICLES
-// --------------------------------------------------
+const coreGlowCanvas = document.createElement("canvas");
+coreGlowCanvas.width = 256;
+coreGlowCanvas.height = 256;
+
+const coreCtx = coreGlowCanvas.getContext("2d");
+
+const coreGradient = coreCtx.createRadialGradient(
+  128, 128, 0,
+  128, 128, 128
+);
+
+coreGradient.addColorStop(0, "rgba(255,245,220,0.9)");
+coreGradient.addColorStop(0.15, "rgba(255,190,100,0.55)");
+coreGradient.addColorStop(0.4, "rgba(255,110,50,0.2)");
+coreGradient.addColorStop(1, "rgba(255,80,20,0)");
+
+coreCtx.fillStyle = coreGradient;
+coreCtx.fillRect(0, 0, 256, 256);
+
+const coreSprite = new THREE.Sprite(
+  new THREE.SpriteMaterial({
+    map: new THREE.CanvasTexture(coreGlowCanvas),
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  })
+);
+
+coreSprite.position.copy(centralStar.position);
+coreSprite.scale.set(35, 35, 1);
+scene.add(coreSprite);
+
+/* =========================================================
+   GALAXY DUST
+   ========================================================= */
 
 function createGalaxyDust() {
-  const count = 9000;
+  const count = 12000;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
 
+  const random = seededRandom(456);
   const colorA = new THREE.Color(0x6b45ff);
   const colorB = new THREE.Color(0x29a8ff);
   const colorC = new THREE.Color(0xff69c8);
 
   for (let i = 0; i < count; i++) {
-    const radius = 25 + Math.random() * 120;
-    const angle = Math.random() * Math.PI * 2;
+    const radius = 22 + random() * 125;
+    const angle = random() * Math.PI * 2;
+    const arm = Math.floor(random() * 4);
 
-    const arm = Math.floor(Math.random() * 4);
     const spiral = angle + arm * Math.PI / 2;
-
-    const spread = (Math.random() - 0.5) * 18;
+    const spread = (random() - 0.5) * 18;
 
     positions[i * 3] =
       Math.cos(spiral) * radius + spread;
 
     positions[i * 3 + 1] =
-      (Math.random() - 0.5) * 28;
+      (random() - 0.5) * 28;
 
     positions[i * 3 + 2] =
       Math.sin(spiral) * radius + spread;
 
-    const colorChoice = Math.random();
+    const choice = random();
 
-    const color =
-      colorChoice < 0.33
-        ? colorA
-        : colorChoice < 0.66
-          ? colorB
-          : colorC;
+    const color = choice < 0.33
+      ? colorA
+      : choice < 0.66
+        ? colorB
+        : colorC;
 
     colors[i * 3] = color.r;
     colors[i * 3 + 1] = color.g;
@@ -617,16 +778,15 @@ function createGalaxyDust() {
   );
 
   const material = new THREE.PointsMaterial({
-    size: 0.7,
+    size: 0.8,
     vertexColors: true,
     transparent: true,
-    opacity: 0.65,
+    opacity: 0.7,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   });
 
   const dust = new THREE.Points(geometry, material);
-
   scene.add(dust);
 
   return dust;
@@ -634,19 +794,9 @@ function createGalaxyDust() {
 
 const galaxyDust = createGalaxyDust();
 
-// --------------------------------------------------
-// PLANET INFORMATION PANEL
-// --------------------------------------------------
-
-const panel = document.querySelector("#planet-panel");
-const panelIndex = document.querySelector("#panel-index");
-const panelContent = document.querySelector("#panel-content");
-const closePanel = document.querySelector("#close-panel");
-
-const heroCopy = document.querySelector(".hero-copy");
-const planetHint = document.querySelector("#planet-hint");
-const flightOverlay = document.querySelector("#flight-overlay");
-const flightLabel = document.querySelector("#flight-label");
+/* =========================================================
+   PLANET INFORMATION PANEL
+   ========================================================= */
 
 let activePlanet = null;
 
@@ -655,31 +805,36 @@ function showPlanetPanel(info) {
 
   activePlanet = info;
 
+  const index = portfolio.planets.indexOf(info) + 1;
+
   if (panelIndex) {
-    panelIndex.textContent = info.name;
+    panelIndex.textContent =
+      `PLANET ${String(index).padStart(2, "0")} / 05`;
   }
 
   panelContent.innerHTML = `
+    <div class="panel-kicker">${info.subtitle.toUpperCase()}</div>
+
     <h2>${info.name}</h2>
-    <p>${info.description}</p>
 
-    <div class="planet-items">
-      ${info.items.map((item, index) => `
-        <article class="planet-item">
-          <span class="item-number">
-            ${String(index + 1).padStart(2, "0")}
-          </span>
+    <p class="panel-intro">${info.description}</p>
 
-          <div>
-            <h3>${item.title}</h3>
-            <p>${item.description}</p>
-          </div>
+    <div class="content-list">
+      ${info.items.map((item, itemIndex) => `
+        <article class="content-card">
+          <h3>
+            <span style="color:#8cecff;font-family:monospace;margin-right:8px">
+              ${String(itemIndex + 1).padStart(2, "0")}
+            </span>
+            ${item.title}
+          </h3>
+          <p>${item.description}</p>
         </article>
       `).join("")}
     </div>
   `;
 
-  panel.classList.add("active");
+  panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
 
   if (heroCopy) {
@@ -691,23 +846,22 @@ function showPlanetPanel(info) {
   }
 }
 
-// --------------------------------------------------
-// CAMERA FLIGHT ANIMATION
-// --------------------------------------------------
+/* =========================================================
+   CAMERA FLIGHT SYSTEM
+   ========================================================= */
 
 const clock = new THREE.Clock();
-
 const cameraTarget = new THREE.Vector3(0, 0, 0);
 
 let flying = false;
 let flightStart = 0;
-let flightDuration = 2.4;
+const flightDuration = 2.6;
 
-let startCameraPosition = new THREE.Vector3();
-let endCameraPosition = new THREE.Vector3();
+const startCameraPosition = new THREE.Vector3();
+const endCameraPosition = new THREE.Vector3();
 
-let startTargetPosition = new THREE.Vector3();
-let endTargetPosition = new THREE.Vector3();
+const startTargetPosition = new THREE.Vector3();
+const endTargetPosition = new THREE.Vector3();
 
 let returnFlight = false;
 
@@ -718,16 +872,18 @@ function easeInOutCubic(value) {
 }
 
 function startCameraFlight(info) {
+  if (flying) return;
+
   const target = new THREE.Vector3(...info.position);
 
   startCameraPosition.copy(camera.position);
   startTargetPosition.copy(cameraTarget);
 
-  const direction = new THREE.Vector3(0.2, 0.15, 1);
+  const direction = new THREE.Vector3(0.18, 0.16, 1).normalize();
 
   endCameraPosition.copy(
     target.clone().add(
-      direction.multiplyScalar(info.radius * 3.2)
+      direction.multiplyScalar(info.radius * 3.3)
     )
   );
 
@@ -742,14 +898,11 @@ function startCameraFlight(info) {
   }
 
   if (flightLabel) {
-    flightLabel.textContent = `TRAVELLING TO ${info.name.toUpperCase()}`;
+    flightLabel.textContent =
+      `TRAVELLING TO ${info.name.toUpperCase()}`;
   }
 
-  const navButtons = document.querySelectorAll(
-    ".planet-nav button"
-  );
-
-  navButtons.forEach(button => {
+  document.querySelectorAll(".planet-nav button").forEach(button => {
     button.classList.toggle(
       "selected",
       button.dataset.planet === info.id
@@ -757,12 +910,14 @@ function startCameraFlight(info) {
   });
 
   if (panel) {
-    panel.classList.remove("active");
+    panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
   }
 }
 
 function returnToGalaxy() {
+  if (flying) return;
+
   startCameraPosition.copy(camera.position);
   startTargetPosition.copy(cameraTarget);
 
@@ -774,7 +929,7 @@ function returnToGalaxy() {
   flightStart = clock.elapsedTime;
 
   if (panel) {
-    panel.classList.remove("active");
+    panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
   }
 
@@ -783,7 +938,11 @@ function returnToGalaxy() {
   }
 
   if (flightOverlay) {
-    flightOverlay.classList.remove("active");
+    flightOverlay.classList.add("active");
+  }
+
+  if (flightLabel) {
+    flightLabel.textContent = "RETURNING TO THE GALAXY";
   }
 
   if (planetHint) {
@@ -792,9 +951,9 @@ function returnToGalaxy() {
 
   activePlanet = null;
 
-  document.querySelectorAll(".planet-nav button").forEach(
-    button => button.classList.remove("selected")
-  );
+  document.querySelectorAll(".planet-nav button").forEach(button => {
+    button.classList.remove("selected");
+  });
 }
 
 function updateCameraFlight() {
@@ -830,45 +989,53 @@ function updateCameraFlight() {
     }
   }
 }
-// --------------------------------------------------
-// PLANET CLICK DETECTION
-// --------------------------------------------------
+
+/* =========================================================
+   PLANET SELECTION AND RAYCASTING
+   ========================================================= */
 
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
 let pointerDown = false;
+let dragged = false;
 let pointerStartX = 0;
 let pointerStartY = 0;
-let dragged = false;
 
 function selectPlanet(info) {
-  if (flying) return;
-
+  if (!info || flying) return;
   startCameraFlight(info);
 }
 
 function handlePointerDown(event) {
+  if (event.button !== undefined && event.button !== 0) return;
+
   pointerDown = true;
   dragged = false;
 
   pointerStartX = event.clientX;
   pointerStartY = event.clientY;
+
+  previousMouseX = event.clientX;
+  previousMouseY = event.clientY;
 }
 
 function handlePointerMove(event) {
-  if (
-    pointerDown &&
-    (
-      Math.abs(event.clientX - pointerStartX) > 6 ||
-      Math.abs(event.clientY - pointerStartY) > 6
-    )
-  ) {
+  cursorX = event.clientX;
+  cursorY = event.clientY;
+
+  if (!pointerDown) return;
+
+  const dx = event.clientX - pointerStartX;
+  const dy = event.clientY - pointerStartY;
+
+  if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
     dragged = true;
   }
 
-  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  if (dragged && !flying && !activePlanet) {
+    rotateCamera(event);
+  }
 }
 
 function handlePointerUp() {
@@ -876,20 +1043,17 @@ function handlePointerUp() {
 }
 
 function handleCanvasClick(event) {
-  if (dragged || flying) return;
+  if (dragged || flying || activePlanet) return;
 
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
   raycaster.setFromCamera(mouse, camera);
 
-  const intersections = raycaster.intersectObjects(
-    planetMeshes,
-    false
-  );
+  const hits = raycaster.intersectObjects(planetMeshes, false);
 
-  if (intersections.length > 0) {
-    const info = intersections[0].object.userData.planetInfo;
+  if (hits.length > 0) {
+    const info = hits[0].object.userData.planetInfo;
 
     if (info) {
       selectPlanet(info);
@@ -900,11 +1064,56 @@ function handleCanvasClick(event) {
 canvas.addEventListener("pointerdown", handlePointerDown);
 window.addEventListener("pointermove", handlePointerMove);
 window.addEventListener("pointerup", handlePointerUp);
+window.addEventListener("pointercancel", handlePointerUp);
 canvas.addEventListener("click", handleCanvasClick);
 
-// --------------------------------------------------
-// PLANET NAVIGATION BUTTONS
-// --------------------------------------------------
+/* =========================================================
+   DRAG TO ROTATE THE UNIVERSE
+   ========================================================= */
+
+let previousMouseX = 0;
+let previousMouseY = 0;
+
+let orbitYaw = 0;
+let orbitPitch = 0;
+
+function rotateCamera(event) {
+  const dx = event.clientX - previousMouseX;
+  const dy = event.clientY - previousMouseY;
+
+  previousMouseX = event.clientX;
+  previousMouseY = event.clientY;
+
+  orbitYaw -= dx * 0.004;
+  orbitPitch += dy * 0.003;
+
+  orbitPitch = THREE.MathUtils.clamp(
+    orbitPitch,
+    -0.75,
+    0.75
+  );
+
+  const offset = camera.position.clone().sub(cameraTarget);
+  const spherical = new THREE.Spherical().setFromVector3(offset);
+
+  spherical.theta = orbitYaw;
+  spherical.phi = Math.PI / 2 - orbitPitch;
+
+  spherical.phi = THREE.MathUtils.clamp(
+    spherical.phi,
+    0.35,
+    Math.PI - 0.35
+  );
+
+  offset.setFromSpherical(spherical);
+
+  camera.position.copy(cameraTarget).add(offset);
+  camera.lookAt(cameraTarget);
+}
+
+/* =========================================================
+   PLANET NAVIGATION BUTTONS
+   ========================================================= */
 
 document.querySelectorAll(".planet-nav button").forEach(button => {
   button.addEventListener("click", () => {
@@ -918,118 +1127,47 @@ document.querySelectorAll(".planet-nav button").forEach(button => {
   });
 });
 
-// --------------------------------------------------
-// RETURN BUTTON
-// --------------------------------------------------
-
 if (closePanel) {
   closePanel.addEventListener("click", returnToGalaxy);
 }
 
-const exploreButton = document.querySelector("#explore-btn");
-
 if (exploreButton) {
   exploreButton.addEventListener("click", () => {
-    if (portfolio.planets.length > 0) {
-      selectPlanet(portfolio.planets[0]);
-    }
+    selectPlanet(portfolio.planets[0]);
   });
 }
 
-// --------------------------------------------------
-// MOUSE WHEEL CAMERA ZOOM
-// --------------------------------------------------
+/* =========================================================
+   MOUSE WHEEL / TRACKPAD ZOOM
+   ========================================================= */
 
 let zoomVelocity = 0;
 
-window.addEventListener(
-  "wheel",
-  event => {
-    if (flying || activePlanet) return;
+window.addEventListener("wheel", event => {
+  if (flying || activePlanet) return;
 
-    zoomVelocity += event.deltaY * 0.002;
-    zoomVelocity = THREE.MathUtils.clamp(
-      zoomVelocity,
-      -2,
-      2
-    );
-  },
-  { passive: true }
-);
+  zoomVelocity += event.deltaY * 0.002;
+  zoomVelocity = THREE.MathUtils.clamp(zoomVelocity, -2, 2);
+}, { passive: true });
 
-// --------------------------------------------------
-// DRAG CAMERA ROTATION
-// --------------------------------------------------
+/* =========================================================
+   SHOOTING-STAR CURSOR
+   ========================================================= */
 
-let dragging = false;
-let previousMouseX = 0;
-let previousMouseY = 0;
-
-canvas.addEventListener("pointerdown", event => {
-  dragging = true;
-  previousMouseX = event.clientX;
-  previousMouseY = event.clientY;
-});
-
-window.addEventListener("pointerup", () => {
-  dragging = false;
-});
-
-window.addEventListener("pointermove", event => {
-  if (!dragging || flying || activePlanet) return;
-
-  const deltaX = event.clientX - previousMouseX;
-  const deltaY = event.clientY - previousMouseY;
-
-  previousMouseX = event.clientX;
-  previousMouseY = event.clientY;
-
-  camera.position.x -= deltaX * 0.035;
-  camera.position.y += deltaY * 0.035;
-
-  camera.lookAt(cameraTarget);
-});
-
-// --------------------------------------------------
-// SHOOTING STAR CURSOR
-// --------------------------------------------------
-
-let meteorCanvas = document.querySelector("#meteor-canvas");
-
-if (!meteorCanvas) {
-  meteorCanvas = document.createElement("canvas");
-  meteorCanvas.id = "meteor-canvas";
-
-  Object.assign(meteorCanvas.style, {
-    position: "fixed",
-    inset: "0",
-    width: "100%",
-    height: "100%",
-    pointerEvents: "none",
-    zIndex: "9999"
-  });
-
-  document.body.appendChild(meteorCanvas);
-}
-
-const meteorContext = meteorCanvas.getContext("2d");
+const meteorCanvas = $("#meteor-canvas");
+const meteorContext = meteorCanvas?.getContext("2d");
 
 let cursorX = window.innerWidth / 2;
 let cursorY = window.innerHeight / 2;
-
 let smoothX = cursorX;
 let smoothY = cursorY;
 
 const cursorTrail = [];
-
-const MAX_TRAIL = 45;
-
-window.addEventListener("pointermove", event => {
-  cursorX = event.clientX;
-  cursorY = event.clientY;
-});
+const MAX_TRAIL = 65;
 
 function resizeMeteorCanvas() {
+  if (!meteorCanvas || !meteorContext) return;
+
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
   meteorCanvas.width = window.innerWidth * ratio;
@@ -1042,12 +1180,13 @@ function resizeMeteorCanvas() {
 }
 
 resizeMeteorCanvas();
-
 window.addEventListener("resize", resizeMeteorCanvas);
 
 function drawShootingCursor() {
-  smoothX += (cursorX - smoothX) * 0.35;
-  smoothY += (cursorY - smoothY) * 0.35;
+  if (!meteorContext) return;
+
+  smoothX += (cursorX - smoothX) * 0.4;
+  smoothY += (cursorY - smoothY) * 0.4;
 
   cursorTrail.push({
     x: smoothX,
@@ -1069,14 +1208,13 @@ function drawShootingCursor() {
   for (let i = 0; i < cursorTrail.length; i++) {
     const point = cursorTrail[i];
 
-    point.life *= 0.96;
+    point.life *= 0.965;
 
     const progress = i / cursorTrail.length;
 
     meteorContext.beginPath();
-
     meteorContext.fillStyle =
-      `rgba(110, 190, 255, ${progress * point.life * 0.7})`;
+      `rgba(100,190,255,${progress * point.life * 0.7})`;
 
     meteorContext.arc(
       point.x,
@@ -1089,10 +1227,10 @@ function drawShootingCursor() {
     meteorContext.fill();
   }
 
-  // Bright cursor head
+  // Outer glow.
   meteorContext.save();
 
-  meteorContext.shadowBlur = 25;
+  meteorContext.shadowBlur = 32;
   meteorContext.shadowColor = "#65caff";
 
   const gradient = meteorContext.createRadialGradient(
@@ -1101,51 +1239,43 @@ function drawShootingCursor() {
     0,
     smoothX,
     smoothY,
-    15
+    20
   );
 
-  gradient.addColorStop(0, "white");
-  gradient.addColorStop(0.3, "#9be5ff");
-  gradient.addColorStop(1, "rgba(40, 130, 255, 0)");
+  gradient.addColorStop(0, "rgba(255,255,255,1)");
+  gradient.addColorStop(0.2, "rgba(155,230,255,0.95)");
+  gradient.addColorStop(0.55, "rgba(65,160,255,0.35)");
+  gradient.addColorStop(1, "rgba(40,130,255,0)");
 
   meteorContext.fillStyle = gradient;
-
   meteorContext.beginPath();
-
-  meteorContext.arc(
-    smoothX,
-    smoothY,
-    15,
-    0,
-    Math.PI * 2
-  );
-
+  meteorContext.arc(smoothX, smoothY, 20, 0, Math.PI * 2);
   meteorContext.fill();
 
   meteorContext.restore();
 }
 
-// --------------------------------------------------
-// RANDOM METEORS
-// --------------------------------------------------
+/* =========================================================
+   RANDOM METEORS
+   ========================================================= */
 
 const meteors = [];
 
 function createMeteor() {
-  const meteor = {
+  meteors.push({
     x: Math.random() * window.innerWidth,
-    y: -30,
+    y: -40,
     vx: 7 + Math.random() * 8,
     vy: 5 + Math.random() * 7,
     life: 1,
-    length: 70 + Math.random() * 100
-  };
-
-  meteors.push(meteor);
+    length: 80 + Math.random() * 110
+  });
 }
 
 function updateMeteors(delta) {
-  if (Math.random() < 0.012) {
+  if (!meteorContext) return;
+
+  if (Math.random() < 0.009) {
     createMeteor();
   }
 
@@ -1154,7 +1284,6 @@ function updateMeteors(delta) {
 
     meteor.x += meteor.vx * delta * 60;
     meteor.y += meteor.vy * delta * 60;
-
     meteor.life -= delta * 0.25;
 
     const gradient = meteorContext.createLinearGradient(
@@ -1164,14 +1293,13 @@ function updateMeteors(delta) {
       meteor.y - meteor.length * 0.6
     );
 
-    gradient.addColorStop(0, "rgba(255,255,255,0.9)");
+    gradient.addColorStop(0, "rgba(255,255,255,0.95)");
+    gradient.addColorStop(0.25, "rgba(130,210,255,0.6)");
     gradient.addColorStop(1, "rgba(90,150,255,0)");
 
     meteorContext.beginPath();
-
     meteorContext.strokeStyle = gradient;
     meteorContext.lineWidth = 2.5;
-
     meteorContext.moveTo(meteor.x, meteor.y);
 
     meteorContext.lineTo(
@@ -1191,151 +1319,154 @@ function updateMeteors(delta) {
   }
 }
 
-// --------------------------------------------------
-// ANIMATION LOOP
-// --------------------------------------------------
+/* =========================================================
+   ANIMATION LOOP
+   ========================================================= */
 
 let animationTime = 0;
+let animationFrame = null;
+let motionEnabled = true;
 
 function animate() {
-  requestAnimationFrame(animate);
+  animationFrame = requestAnimationFrame(animate);
 
   const delta = Math.min(clock.getDelta(), 0.05);
-
   animationTime += delta;
 
-  // Rotate stars
-  starLayers.forEach((stars, index) => {
-    stars.rotation.y += delta * (0.003 + index * 0.001);
-    stars.rotation.x += delta * 0.0005;
-  });
-
-  // Rotate galaxy dust
-  galaxyDust.rotation.y += delta * 0.012;
-  galaxyDust.rotation.z += delta * 0.002;
-
-  // Animate nebula
-  nebulaLayers.forEach((nebula, index) => {
-    nebula.rotation.z =
-      Math.sin(animationTime * 0.08 + index) * 0.08;
-
-    nebula.material.opacity =
-      0.09 + Math.sin(animationTime * 0.3 + index) * 0.025;
-  });
-
-  // Rotate central star
-  centralStar.rotation.y += delta * 0.15;
-
-  // Rotate planets and their moons
-  planetGroups.forEach((group, index) => {
-    group.children.forEach(child => {
-      if (child.userData.isMoon) {
-        child.userData.orbitAngle +=
-          delta * child.userData.orbitSpeed;
-
-        child.position.x =
-          Math.cos(child.userData.orbitAngle) *
-          child.userData.orbitRadius;
-
-        child.position.z =
-          Math.sin(child.userData.orbitAngle) *
-          child.userData.orbitRadius;
-      }
+  if (motionEnabled) {
+    starLayers.forEach((stars, index) => {
+      stars.rotation.y += delta * (0.003 + index * 0.001);
+      stars.rotation.x += delta * 0.0005;
     });
 
-    const planet = planetMeshes[index];
+    galaxyDust.rotation.y += delta * 0.012;
+    galaxyDust.rotation.z += delta * 0.002;
 
-    planet.rotation.y += delta * (0.08 + index * 0.015);
+    nebulaLayers.forEach((nebula, index) => {
+      nebula.rotation.z =
+        Math.sin(animationTime * 0.08 + index) * 0.08;
+    });
 
-    group.position.y =
-      portfolio.planets[index].position[1] +
-      Math.sin(animationTime * 0.45 + index) * 0.25;
-  });
+    centralStar.rotation.y += delta * 0.15;
 
-  // Smooth zoom
+    planetGroups.forEach((group, index) => {
+      group.children.forEach(child => {
+        if (child.userData.isMoon) {
+          child.userData.orbitAngle +=
+            delta * child.userData.orbitSpeed;
+
+          child.position.x =
+            Math.cos(child.userData.orbitAngle) *
+            child.userData.orbitRadius;
+
+          child.position.z =
+            Math.sin(child.userData.orbitAngle) *
+            child.userData.orbitRadius;
+        }
+      });
+
+      const planet = planetMeshes[index];
+      planet.rotation.y += delta * (0.08 + index * 0.015);
+
+      group.position.y =
+        portfolio.planets[index].position[1] +
+        Math.sin(animationTime * 0.45 + index) * 0.25;
+    });
+
+    galaxyDust.material.opacity =
+      0.62 + Math.sin(animationTime * 0.5) * 0.08;
+
+    updateMeteors(delta);
+  }
+
   if (!flying && !activePlanet) {
     camera.position.z += zoomVelocity;
     zoomVelocity *= 0.88;
 
-    camera.position.z = THREE.MathUtils.clamp(
-      camera.position.z,
-      22,
-      110
-    );
+    const offset = camera.position.clone().sub(cameraTarget);
+    const distance = offset.length();
 
+    if (distance < 22) {
+      offset.setLength(22);
+    } else if (distance > 115) {
+      offset.setLength(115);
+    }
+
+    camera.position.copy(cameraTarget).add(offset);
     camera.lookAt(cameraTarget);
   }
 
   updateCameraFlight();
-
   drawShootingCursor();
-  updateMeteors(delta);
 
   renderer.render(scene, camera);
 }
 
 animate();
 
-// --------------------------------------------------
-// RESPONSIVE RESIZE
-// --------------------------------------------------
+/* =========================================================
+   RESPONSIVE RESIZE
+   ========================================================= */
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
-
   camera.updateProjectionMatrix();
 
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
-
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-  );
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 });
 
-// --------------------------------------------------
-// MOTION CONTROL
-// --------------------------------------------------
-
-const motionToggle = document.querySelector("#motion-toggle");
+/* =========================================================
+   REDUCED MOTION CONTROL
+   ========================================================= */
 
 if (motionToggle) {
   motionToggle.addEventListener("click", () => {
-    const paused = motionToggle.classList.toggle("paused");
+    motionEnabled = !motionEnabled;
 
-    const motionLabel = motionToggle.querySelector(
-      ".motion-label"
+    document.body.classList.toggle(
+      "reduced",
+      !motionEnabled
     );
 
-    if (motionLabel) {
-      motionLabel.textContent = paused
-        ? "Resume Motion"
-        : "Pause Motion";
+    motionToggle.setAttribute(
+      "aria-pressed",
+      String(!motionEnabled)
+    );
+
+    const label = motionToggle.querySelector(".motion-label");
+
+    if (label) {
+      label.textContent = motionEnabled
+        ? "MOTION ON"
+        : "MOTION OFF";
     }
 
-    if (paused) {
-      renderer.setAnimationLoop(null);
-    } else {
-      animate();
-    }
+    showToast(
+      motionEnabled ? "MOTION ENABLED" : "REDUCED MOTION ENABLED"
+    );
   });
 }
 
-// --------------------------------------------------
-// INITIAL STATUS
-// --------------------------------------------------
+/* =========================================================
+   TOAST MESSAGE
+   ========================================================= */
 
-const toast = document.querySelector("#toast");
+let toastTimer = null;
 
-if (toast) {
-  toast.textContent = "Welcome to my universe";
-  toast.classList.add("visible");
+function showToast(message) {
+  if (!toast) return;
 
-  setTimeout(() => {
-    toast.classList.remove("visible");
-  }, 3500);
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
 }
 
-console.log("Kowshik's 3D Portfolio initialized successfully.");
+showToast("DRAG TO ORBIT · SCROLL TO ZOOM");
+
+console.log("Kowshik's 3D portfolio initialized.");
