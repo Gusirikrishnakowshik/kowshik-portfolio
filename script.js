@@ -3,6 +3,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 /* =========================================================
    GUSIRI KRISHNA KOWSHIK — CINEMATIC SPACE PORTFOLIO
+   COMPLETE REPLACEMENT SCRIPT
    ========================================================= */
 
 const canvas = document.querySelector("#space");
@@ -24,6 +25,8 @@ const flightLabel = $("#flight-label");
 const toast = $("#toast");
 const motionToggle = $("#motion-toggle");
 const exploreButton = $("#explore-btn");
+const meteorCanvas = $("#meteor-canvas");
+const meteorContext = meteorCanvas?.getContext("2d");
 
 /* =========================================================
    PORTFOLIO INFORMATION
@@ -154,7 +157,7 @@ const portfolio = {
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02030b);
-scene.fog = new THREE.FogExp2(0x02030b, 0.0008);
+scene.fog = new THREE.FogExp2(0x02030b, 0.00055);
 
 const camera = new THREE.PerspectiveCamera(
   58,
@@ -176,9 +179,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.35;
-
-renderer.setClearColor(0x02030b, 1);
+renderer.toneMappingExposure = 1.3;
 
 /* =========================================================
    LIGHTING
@@ -199,7 +200,7 @@ purpleLight.position.set(35, -10, -40);
 scene.add(purpleLight);
 
 /* =========================================================
-   SEEDED RANDOM GENERATOR
+   RANDOM GENERATOR
    ========================================================= */
 
 function seededRandom(seed) {
@@ -267,43 +268,52 @@ const starLayers = [
 ];
 
 /* =========================================================
-   NEBULA CLOUD TEXTURES
+   NEBULA CLOUDS — SOFT TRANSPARENT TEXTURES
    ========================================================= */
 
-function createNebulaTexture(colorA, colorB) {
+function createNebulaTexture(colorA, colorB, seed) {
+  const size = 512;
+  const random = seededRandom(seed);
+
   const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 512;
+  c.width = size;
+  c.height = size;
 
   const ctx = c.getContext("2d");
 
-  const gradient = ctx.createRadialGradient(
-    256, 256, 10,
-    256, 256, 250
-  );
+  // Keep the canvas fully transparent initially.
+  ctx.clearRect(0, 0, size, size);
 
-  gradient.addColorStop(0, colorA);
-  gradient.addColorStop(0.28, colorB);
-  gradient.addColorStop(0.65, "rgba(50,70,170,0.12)");
-  gradient.addColorStop(1, "rgba(0,0,0,0)");
+  // Build overlapping soft cloud formations.
+  for (let i = 0; i < 180; i++) {
+    const x = random() * size;
+    const y = random() * size;
+    const radius = 25 + random() * 115;
 
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 512, 512);
-
-  for (let i = 0; i < 90; i++) {
-    const x = Math.random() * 512;
-    const y = Math.random() * 512;
-    const radius = 10 + Math.random() * 55;
-
-    const cloud = ctx.createRadialGradient(
+    const gradient = ctx.createRadialGradient(
       x, y, 0,
       x, y, radius
     );
 
-    cloud.addColorStop(0, "rgba(190,180,255,0.10)");
-    cloud.addColorStop(1, "rgba(80,80,180,0)");
+    const useFirst = random() > 0.5;
 
-    ctx.fillStyle = cloud;
+    gradient.addColorStop(
+      0,
+      useFirst
+        ? colorA
+        : colorB
+    );
+
+    gradient.addColorStop(
+      0.3,
+      useFirst
+        ? "rgba(100,120,255,0.12)"
+        : "rgba(180,100,255,0.12)"
+    );
+
+    gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+    ctx.fillStyle = gradient;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
@@ -315,13 +325,22 @@ function createNebulaTexture(colorA, colorB) {
   return texture;
 }
 
-function createNebula(x, y, z, scale, colorA, colorB, rotation) {
-  const texture = createNebulaTexture(colorA, colorB);
+function createNebula(
+  x,
+  y,
+  z,
+  scale,
+  colorA,
+  colorB,
+  rotation,
+  seed
+) {
+  const texture = createNebulaTexture(colorA, colorB, seed);
 
   const material = new THREE.MeshBasicMaterial({
     map: texture,
     transparent: true,
-    opacity: 0.8,
+    opacity: 0.9,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide
@@ -342,23 +361,33 @@ function createNebula(x, y, z, scale, colorA, colorB, rotation) {
 }
 
 const nebulaLayers = [
-  createNebula(-40, 18, -110, 145, "rgba(100,50,220,0.8)", "rgba(40,100,220,0.5)", 0.3),
-  createNebula(42, -15, -145, 175, "rgba(30,130,255,0.7)", "rgba(70,50,200,0.4)", -0.4),
-  createNebula(0, 38, -175, 190, "rgba(180,55,180,0.6)", "rgba(90,40,180,0.4)", 0.2),
-  createNebula(-70, -30, -150, 120, "rgba(30,180,200,0.5)", "rgba(30,80,180,0.4)", -0.2)
+  createNebula(-40, 18, -110, 145,
+    "rgba(100,50,220,0.10)",
+    "rgba(40,100,220,0.08)", 0.3, 101),
+
+  createNebula(42, -15, -145, 175,
+    "rgba(30,130,255,0.10)",
+    "rgba(70,50,200,0.08)", -0.4, 202),
+
+  createNebula(0, 38, -175, 190,
+    "rgba(180,55,180,0.09)",
+    "rgba(90,40,180,0.08)", 0.2, 303),
+
+  createNebula(-70, -30, -150, 120,
+    "rgba(30,180,200,0.08)",
+    "rgba(30,80,180,0.07)", -0.2, 404)
 ];
 
 /* =========================================================
-   PROCEDURAL PLANET SURFACES
+   PROCEDURAL PLANET TEXTURES
    ========================================================= */
 
 function createPlanetTexture(baseColor, seed) {
   const width = 1024;
   const height = 512;
-
   const random = seededRandom(seed);
-  const textureCanvas = document.createElement("canvas");
 
+  const textureCanvas = document.createElement("canvas");
   textureCanvas.width = width;
   textureCanvas.height = height;
 
@@ -378,16 +407,20 @@ function createPlanetTexture(baseColor, seed) {
     for (let x = 0; x < width; x++) {
       const u = x / width;
 
-      const n1 = Math.sin(u * 22 + offsetA) *
+      const n1 =
+        Math.sin(u * 22 + offsetA) *
         Math.cos(v * 15 + offsetB);
 
-      const n2 = Math.sin(u * 57 + v * 31 + offsetB) *
+      const n2 =
+        Math.sin(u * 57 + v * 31 + offsetB) *
         Math.cos(v * 42 - u * 19);
 
-      const n3 = Math.sin(u * 115 + offsetC) *
+      const n3 =
+        Math.sin(u * 115 + offsetC) *
         Math.cos(v * 91 + offsetA);
 
-      const n4 = Math.sin(u * 260 + v * 210 + offsetB) *
+      const n4 =
+        Math.sin(u * 260 + v * 210 + offsetB) *
         Math.cos(v * 180 - u * 120);
 
       const terrain =
@@ -423,8 +456,8 @@ function createPlanetTexture(baseColor, seed) {
 
   ctx.putImageData(image, 0, 0);
 
-  // Add surface streaks and natural-looking details.
-  for (let i = 0; i < 150; i++) {
+  // Fine surface details.
+  for (let i = 0; i < 180; i++) {
     const x = random() * width;
     const y = random() * height;
     const length = 5 + random() * 65;
@@ -448,7 +481,7 @@ function createPlanetTexture(baseColor, seed) {
 }
 
 /* =========================================================
-   ATMOSPHERE SHADER
+   ATMOSPHERE
    ========================================================= */
 
 function createAtmosphere(radius, color) {
@@ -484,6 +517,7 @@ function createAtmosphere(radius, color) {
 
       void main() {
         vec3 viewDirection = normalize(vViewPosition);
+
         float intensity = pow(
           1.0 - max(dot(normalize(vNormal), viewDirection), 0.0),
           2.4
@@ -568,12 +602,8 @@ function createPlanet(info, index) {
   planet.rotation.z = 0.08;
   group.add(planet);
 
-  // Atmospheric halo.
-  group.add(
-    createAtmosphere(info.radius, info.color)
-  );
+  group.add(createAtmosphere(info.radius, info.color));
 
-  // Outer atmospheric glow.
   const outerGlow = new THREE.Mesh(
     new THREE.SphereGeometry(info.radius * 1.19, 64, 64),
     new THREE.MeshBasicMaterial({
@@ -588,12 +618,10 @@ function createPlanet(info, index) {
 
   group.add(outerGlow);
 
-  // Planet rings.
   if ([1, 3, 4].includes(index)) {
     group.add(createPlanetRing(info.radius, info.color));
   }
 
-  // Orbiting moon.
   if ([0, 2, 4].includes(index)) {
     const moon = new THREE.Mesh(
       new THREE.SphereGeometry(info.radius * 0.16, 48, 48),
@@ -618,12 +646,9 @@ function createPlanet(info, index) {
   }
 
   planet.userData.planetInfo = info;
-  planet.userData.isPlanet = true;
 
   planetMeshes.push(planet);
   planetGroups.push(group);
-
-  return group;
 }
 
 portfolio.planets.forEach(createPlanet);
@@ -689,11 +714,11 @@ const centralGlow = new THREE.PointLight(
 centralGlow.position.copy(centralStar.position);
 scene.add(centralGlow);
 
-const coreGlowCanvas = document.createElement("canvas");
-coreGlowCanvas.width = 256;
-coreGlowCanvas.height = 256;
+const coreCanvas = document.createElement("canvas");
+coreCanvas.width = 256;
+coreCanvas.height = 256;
 
-const coreCtx = coreGlowCanvas.getContext("2d");
+const coreCtx = coreCanvas.getContext("2d");
 
 const coreGradient = coreCtx.createRadialGradient(
   128, 128, 0,
@@ -710,7 +735,7 @@ coreCtx.fillRect(0, 0, 256, 256);
 
 const coreSprite = new THREE.Sprite(
   new THREE.SpriteMaterial({
-    map: new THREE.CanvasTexture(coreGlowCanvas),
+    map: new THREE.CanvasTexture(coreCanvas),
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false
@@ -731,6 +756,7 @@ function createGalaxyDust() {
   const colors = new Float32Array(count * 3);
 
   const random = seededRandom(456);
+
   const colorA = new THREE.Color(0x6b45ff);
   const colorB = new THREE.Color(0x29a8ff);
   const colorC = new THREE.Color(0xff69c8);
@@ -828,6 +854,7 @@ function showPlanetPanel(info) {
             </span>
             ${item.title}
           </h3>
+
           <p>${item.description}</p>
         </article>
       `).join("")}
@@ -873,6 +900,11 @@ function easeInOutCubic(value) {
 
 function startCameraFlight(info) {
   if (flying) return;
+
+  // CRITICAL FIX:
+  // Save the selected planet before starting the camera flight.
+  // The flight completion function needs this value to open the panel.
+  activePlanet = info;
 
   const target = new THREE.Vector3(...info.position);
 
@@ -999,11 +1031,16 @@ const mouse = new THREE.Vector2();
 
 let pointerDown = false;
 let dragged = false;
+
 let pointerStartX = 0;
 let pointerStartY = 0;
 
+let previousMouseX = 0;
+let previousMouseY = 0;
+
 function selectPlanet(info) {
-  if (!info || flying) return;
+  if (!info || flying || activePlanet) return;
+
   startCameraFlight(info);
 }
 
@@ -1071,11 +1108,17 @@ canvas.addEventListener("click", handleCanvasClick);
    DRAG TO ROTATE THE UNIVERSE
    ========================================================= */
 
-let previousMouseX = 0;
-let previousMouseY = 0;
-
 let orbitYaw = 0;
 let orbitPitch = 0;
+
+// Start orbit values from the initial camera position.
+{
+  const initialOffset = camera.position.clone().sub(cameraTarget);
+  const initialSpherical = new THREE.Spherical().setFromVector3(initialOffset);
+
+  orbitYaw = initialSpherical.theta;
+  orbitPitch = Math.PI / 2 - initialSpherical.phi;
+}
 
 function rotateCamera(event) {
   const dx = event.clientX - previousMouseX;
@@ -1154,11 +1197,9 @@ window.addEventListener("wheel", event => {
    SHOOTING-STAR CURSOR
    ========================================================= */
 
-const meteorCanvas = $("#meteor-canvas");
-const meteorContext = meteorCanvas?.getContext("2d");
-
 let cursorX = window.innerWidth / 2;
 let cursorY = window.innerHeight / 2;
+
 let smoothX = cursorX;
 let smoothY = cursorY;
 
@@ -1213,6 +1254,7 @@ function drawShootingCursor() {
     const progress = i / cursorTrail.length;
 
     meteorContext.beginPath();
+
     meteorContext.fillStyle =
       `rgba(100,190,255,${progress * point.life * 0.7})`;
 
@@ -1227,7 +1269,6 @@ function drawShootingCursor() {
     meteorContext.fill();
   }
 
-  // Outer glow.
   meteorContext.save();
 
   meteorContext.shadowBlur = 32;
@@ -1320,35 +1361,54 @@ function updateMeteors(delta) {
 }
 
 /* =========================================================
+   TOAST MESSAGE
+   ========================================================= */
+
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+/* =========================================================
    ANIMATION LOOP
    ========================================================= */
 
 let animationTime = 0;
-let animationFrame = null;
 let motionEnabled = true;
 
 function animate() {
-  animationFrame = requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 
   const delta = Math.min(clock.getDelta(), 0.05);
   animationTime += delta;
 
   if (motionEnabled) {
+    // Background stars.
     starLayers.forEach((stars, index) => {
       stars.rotation.y += delta * (0.003 + index * 0.001);
       stars.rotation.x += delta * 0.0005;
     });
 
+    // Galaxy movement.
     galaxyDust.rotation.y += delta * 0.012;
     galaxyDust.rotation.z += delta * 0.002;
 
-    nebulaLayers.forEach((nebula, index) => {
-      nebula.rotation.z =
-        Math.sin(animationTime * 0.08 + index) * 0.08;
-    });
+    // Nebula planes deliberately do not rotate.
+    // Their transparent textures prevent square-shaped edges.
 
     centralStar.rotation.y += delta * 0.15;
 
+    // Planets and their moons.
     planetGroups.forEach((group, index) => {
       group.children.forEach(child => {
         if (child.userData.isMoon) {
@@ -1366,6 +1426,7 @@ function animate() {
       });
 
       const planet = planetMeshes[index];
+
       planet.rotation.y += delta * (0.08 + index * 0.015);
 
       group.position.y =
@@ -1379,6 +1440,7 @@ function animate() {
     updateMeteors(delta);
   }
 
+  // Zoom.
   if (!flying && !activePlanet) {
     camera.position.z += zoomVelocity;
     zoomVelocity *= 0.88;
@@ -1408,13 +1470,17 @@ animate();
    RESPONSIVE RESIZE
    ========================================================= */
 
-window.addEventListener("resize", () => {
+function resizeScene() {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
 
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-});
+
+  resizeMeteorCanvas();
+}
+
+window.addEventListener("resize", resizeScene);
 
 /* =========================================================
    REDUCED MOTION CONTROL
@@ -1443,30 +1509,18 @@ if (motionToggle) {
     }
 
     showToast(
-      motionEnabled ? "MOTION ENABLED" : "REDUCED MOTION ENABLED"
+      motionEnabled
+        ? "MOTION ENABLED"
+        : "REDUCED MOTION ENABLED"
     );
   });
 }
 
 /* =========================================================
-   TOAST MESSAGE
+   INITIALIZATION
    ========================================================= */
-
-let toastTimer = null;
-
-function showToast(message) {
-  if (!toast) return;
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 3000);
-}
 
 showToast("DRAG TO ORBIT · SCROLL TO ZOOM");
 
-console.log("Kowshik's 3D portfolio initialized.");
+console.log("Kowshik's 3D portfolio initialized successfully.");
+console.log("Five planets created:", planetMeshes.length);
