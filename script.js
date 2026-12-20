@@ -472,7 +472,6 @@ function createSurfaceMaps(definition) {
 const starGeometry = new THREE.BufferGeometry();
 const starPositions = [];
 const starColors = [];
-const starSizes = [];
 
 const starPalette = [
     new THREE.Color(0xffffff),
@@ -494,7 +493,6 @@ for (let i = 0; i < 10500; i++) {
     ];
 
     starColors.push(color.r, color.g, color.b);
-    starSizes.push(0.5 + Math.random() * 1.5);
 }
 
 starGeometry.setAttribute(
@@ -953,8 +951,6 @@ const innerGlow = new THREE.Mesh(
 
 coreGroup.add(innerGlow);
 
-/* Accretion rings */
-
 const accretionRing1 = new THREE.Mesh(
     new THREE.TorusGeometry(5.8, 0.32, 12, 160),
     new THREE.MeshBasicMaterial({
@@ -1066,9 +1062,7 @@ function startCameraFlight(definition) {
     const target = new THREE.Vector3();
     group.getWorldPosition(target);
 
-    const direction = isCentralCore
-        ? new THREE.Vector3(0.18, 0.12, 1).normalize()
-        : new THREE.Vector3(0.16, 0.10, 1).normalize();
+    const direction = new THREE.Vector3(0.16, 0.10, 1).normalize();
 
     const destination = target.clone().add(
         direction.multiplyScalar(definition.radius * 4.1)
@@ -1084,10 +1078,12 @@ function startCameraFlight(definition) {
         returning: false
     };
 
-    flightLabel.textContent =
-        `APPROACHING ${definition.name.toUpperCase()}`;
+    if (flightLabel) {
+        flightLabel.textContent =
+            `APPROACHING ${definition.name.toUpperCase()}`;
+    }
 
-    flightOverlay.classList.add("active");
+    flightOverlay?.classList.add("active");
     heroCopy?.classList.add("hidden");
 
     document.querySelectorAll(".planet-nav button").forEach(button => {
@@ -1107,8 +1103,8 @@ function startCameraFlight(definition) {
 function returnToGalaxy() {
     if (flight || !activePlanet) return;
 
-    panel.classList.remove("open");
-    panel.setAttribute("aria-hidden", "true");
+    panel?.classList.remove("open");
+    panel?.setAttribute("aria-hidden", "true");
 
     flight = {
         startPosition: camera.position.clone(),
@@ -1120,8 +1116,11 @@ function returnToGalaxy() {
         returning: true
     };
 
-    flightLabel.textContent = "RETURNING TO THE GALAXY";
-    flightOverlay.classList.add("active");
+    if (flightLabel) {
+        flightLabel.textContent = "RETURNING TO THE GALAXY";
+    }
+
+    flightOverlay?.classList.add("active");
 }
 
 function updateCameraFlight() {
@@ -1149,7 +1148,7 @@ function updateCameraFlight() {
         const wasReturning = flight.returning;
         flight = null;
 
-        flightOverlay.classList.remove("active");
+        flightOverlay?.classList.remove("active");
 
         if (wasReturning) {
             activePlanet = null;
@@ -1218,12 +1217,11 @@ function headerMarkup(definition, title, intro) {
 }
 
 /* =========================================================
-   PROJECT GALLERY
+   PROJECT GALLERY — CORRECTED
 ========================================================= */
 
-
 function renderProjects(definition) {
-    const projects = definition.items || [];
+    const projects = portfolio.projects;
 
     if (!projects.length) {
         return `<div class="project-lab"><p>No projects to display yet.</p></div>`;
@@ -1236,21 +1234,29 @@ function renderProjects(definition) {
                 type="button"
                 data-project="${index + 1}"
                 style="--card-delay:${(index + 1) * 80}ms">
+
             <span class="project-lab-card-index">
                 ${(index + 2).toString().padStart(2, "0")}
             </span>
+
             <span class="project-lab-card-arrow">↗</span>
+
             <span class="project-lab-card-category">
                 ${escapeHTML(project.category || "PROJECT CONCEPT")}
             </span>
-            <h3>${escapeHTML(project.title)}</h3>
+
+            <h3>${escapeHTML(project.name)}</h3>
             <p>${escapeHTML(project.description)}</p>
-            <span class="project-lab-card-action">EXPLORE PROJECT</span>
+
+            <span class="project-lab-card-action">
+                EXPLORE PROJECT
+            </span>
         </button>
     `).join("");
 
     return `
         <div class="project-lab">
+
             <div class="project-lab-heading">
                 <span class="panel-kicker">01 / INNOVATION LAB</span>
                 <h2>Ideas into <span>Innovation.</span></h2>
@@ -1260,12 +1266,18 @@ function renderProjects(definition) {
             <button class="project-lab-hero reveal-item"
                     type="button"
                     data-project="0">
+
                 <div class="project-lab-hero-content">
+
                     <span class="project-lab-feature-label">
                         ✦ FEATURED PROJECT
                     </span>
-                    <span class="project-lab-hero-number">PROJECT 01</span>
-                    <h3>${escapeHTML(featured.title)}</h3>
+
+                    <span class="project-lab-hero-number">
+                        PROJECT 01
+                    </span>
+
+                    <h3>${escapeHTML(featured.name)}</h3>
                     <p>${escapeHTML(featured.description)}</p>
 
                     <div class="project-lab-feature-tags">
@@ -1277,6 +1289,7 @@ function renderProjects(definition) {
                     <span class="project-lab-explore">
                         EXPLORE PROJECT <span>↗</span>
                     </span>
+
                 </div>
 
                 <div class="project-lab-visual" aria-hidden="true">
@@ -1288,23 +1301,28 @@ function renderProjects(definition) {
                     <span class="project-lab-node node-two">DATA</span>
                     <span class="project-lab-node node-three">SYNC</span>
                 </div>
+
             </button>
 
             <div class="project-lab-section-heading">
                 <span>02 / THE COLLECTION</span>
-                <span>${otherProjects.length.toString().padStart(2, "0")} EXPERIMENTS</span>
+                <span>${(projects.length - 1).toString().padStart(2, "0")} EXPERIMENTS</span>
             </div>
 
             <div class="project-lab-grid">
                 ${otherProjects}
             </div>
+
         </div>
     `;
 }
 
+/* =========================================================
+   PROJECT DETAIL — CORRECTED
+========================================================= */
 
 function showProjectDetail(index) {
-    const project = portfolio.projects.items[index];
+    const project = portfolio.projects[index];
 
     if (!project) return;
 
@@ -1315,24 +1333,31 @@ function showProjectDetail(index) {
         </div>
     `).join("");
 
-    const technologies = (project.tech || []).map(technology => `
+    const technologies = (project.technologies || []).map(technology => `
         <span class="detail-tag">${escapeHTML(technology)}</span>
     `).join("");
 
     panelContent.innerHTML = `
         <div class="detail-view project-detail-view">
+
             <button class="detail-back" type="button" id="project-back">
                 ← BACK TO PROJECTS
             </button>
 
             <div class="project-detail-hero">
+
                 <span class="panel-kicker">
                     PROJECT ${(index + 1).toString().padStart(2, "0")}
                     / ${index === 0 ? "FEATURED" : "CONCEPT"}
                 </span>
 
-                <h2>${escapeHTML(project.title)}</h2>
+                <span class="project-detail-category">
+                    ${escapeHTML(project.category || "PROJECT")}
+                </span>
+
+                <h2>${escapeHTML(project.name)}</h2>
                 <p>${escapeHTML(project.description)}</p>
+
             </div>
 
             <section class="project-detail-section">
@@ -1345,6 +1370,7 @@ function showProjectDetail(index) {
                 <section class="project-detail-section">
                     <span class="panel-kicker">02 / CAPABILITIES</span>
                     <h3>Key features</h3>
+
                     <div class="project-detail-features">
                         ${features}
                     </div>
@@ -1354,15 +1380,17 @@ function showProjectDetail(index) {
             <section class="project-detail-section">
                 <span class="panel-kicker">03 / TECHNOLOGY</span>
                 <h3>Technology stack</h3>
+
                 <div class="detail-tags">
                     ${technologies}
                 </div>
             </section>
+
         </div>
     `;
 
     $("#project-back")?.addEventListener("click", () => {
-        panelContent.innerHTML = renderProjects(portfolio.projects);
+        panelContent.innerHTML = renderProjects(planetDefinitions[0]);
         panelContent.scrollTop = 0;
     });
 
@@ -1557,10 +1585,14 @@ function showPlanetPanel(definition) {
     const rendererFunction = renderers[definition.id];
     if (!rendererFunction) return;
 
-    $("#panel-index").textContent =
-        definition.id === "connect"
-            ? "GALACTIC CORE / 06"
-            : `PLANET ${definition.number} / 05`;
+    const panelIndex = $("#panel-index");
+
+    if (panelIndex) {
+        panelIndex.textContent =
+            definition.id === "connect"
+                ? "GALACTIC CORE / 06"
+                : `PLANET ${definition.number} / 05`;
+    }
 
     panelContent.innerHTML = rendererFunction(definition);
 
@@ -1591,17 +1623,10 @@ $("#close-panel")?.addEventListener("click", returnToGalaxy);
 
 panelContent?.addEventListener("click", event => {
     const card = event.target.closest("[data-project]");
-    if (card) showProjectDetail(Number(card.dataset.project));
-});
 
-panelContent?.addEventListener("keydown", event => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-
-    const card = event.target.closest("[data-project]");
-    if (!card) return;
-
-    event.preventDefault();
-    showProjectDetail(Number(card.dataset.project));
+    if (card) {
+        showProjectDetail(Number(card.dataset.project));
+    }
 });
 
 /* =========================================================
@@ -1686,7 +1711,10 @@ canvas.addEventListener("lostpointercapture", () => {
 ========================================================= */
 
 canvas.addEventListener("click", event => {
-    if (dragged || activePlanet || flight) return;
+    if (dragged || activePlanet || flight) {
+        dragged = false;
+        return;
+    }
 
     pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
@@ -1856,6 +1884,7 @@ if (motionButton) {
     motionButton.setAttribute("aria-pressed", String(reducedMotion));
 
     const label = motionButton.querySelector(".motion-label");
+
     if (label) {
         label.textContent = reducedMotion ? "MOTION OFF" : "MOTION ON";
     }
