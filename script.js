@@ -4,14 +4,7 @@ import { EffectComposer } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examp
 import { RenderPass } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js";
 
-/* =========================================================
-   GUSIRI KRISHNA KOWSHIK
-   CINEMATIC SPACE PORTFOLIO
-   SIX DESTINATIONS — CENTRAL CONNECTION CORE
-========================================================= */
-
 const $ = selector => document.querySelector(selector);
-
 const canvas = $("#space");
 const meteorCanvas = $("#meteor-canvas");
 const panel = $("#planet-panel");
@@ -24,10 +17,6 @@ const toast = $(".toast");
 if (!canvas) {
     throw new Error("Canvas #space not found. Check index.html.");
 }
-
-/* =========================================================
-   PORTFOLIO DATA
-========================================================= */
 
 const portfolio = {
     projects: [
@@ -93,7 +82,6 @@ const portfolio = {
             technologies: ["Smart Systems", "Automation"]
         }
     ],
-
     skills: [
         { name: "Python", group: "Programming" },
         { name: "Java", group: "Programming" },
@@ -110,7 +98,6 @@ const portfolio = {
         { name: "Excel", group: "Tools" },
         { name: "Power BI", group: "Tools" }
     ],
-
     education: [
         {
             title: "B.Tech — Computer Science and Engineering",
@@ -134,7 +121,6 @@ const portfolio = {
             score: "94%"
         }
     ],
-
     achievements: [
         { icon: "🏆", title: "E Datum 2K26", detail: "First place in Data Vishleshana." },
         { icon: "💻", title: "TCS CodeVita", detail: "Two accepted problems." },
@@ -145,7 +131,6 @@ const portfolio = {
         { icon: "🌱", title: "Greenary Club", detail: "Coordinator supporting student activities and sustainability." },
         { icon: "🤝", title: "Technical Collaboration", detail: "Workshops, team projects and knowledge-sharing activities." }
     ],
-
     certifications: [
         { title: "Claude Code 101", provider: "Anthropic Academy", symbol: "✦" },
         { title: "Claude Code in Action", provider: "Anthropic Academy", symbol: "✧" },
@@ -155,10 +140,6 @@ const portfolio = {
         { title: "Privacy and Security in Online Social Media", provider: "NPTEL", symbol: "⬡" }
     ]
 };
-
-/* =========================================================
-   CENTRAL CORE — SOCIAL PROFILES
-========================================================= */
 
 const connectionDefinition = {
     id: "connect",
@@ -198,10 +179,6 @@ const socialProfiles = [
     }
 ];
 
-/* =========================================================
-   THREE.JS INITIALIZATION
-========================================================= */
-
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02030b);
 scene.fog = new THREE.FogExp2(0x030510, 0.00085);
@@ -228,10 +205,6 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
 
-/* =========================================================
-   CINEMATIC BLOOM
-========================================================= */
-
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 
@@ -244,11 +217,12 @@ const bloomPass = new UnrealBloomPass(
 
 composer.addPass(bloomPass);
 
-/* =========================================================
-   LIGHTING
-========================================================= */
+scene.add(new THREE.HemisphereLight(0x9dbdff, 0x171326, 0.72));
+scene.add(new THREE.AmbientLight(0x7183bd, 0.32));
 
-scene.add(new THREE.AmbientLight(0x7183bd, 0.75));
+const sunlight = new THREE.DirectionalLight(0xffe6c4, 2.2);
+sunlight.position.set(-75, 42, 65);
+scene.add(sunlight);
 
 const centralLight = new THREE.PointLight(0x9bcaff, 5, 220);
 centralLight.position.set(0, 5, -8);
@@ -266,10 +240,6 @@ const warmLight = new THREE.PointLight(0xffc68c, 1.4, 100);
 warmLight.position.set(0, -15, -35);
 scene.add(warmLight);
 
-/* =========================================================
-   SEEDED PROCEDURAL TEXTURE HELPERS
-========================================================= */
-
 function hashNoise(x, y) {
     const value = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
     return value - Math.floor(value);
@@ -278,13 +248,10 @@ function hashNoise(x, y) {
 function smoothNoise(x, y) {
     const ix = Math.floor(x);
     const iy = Math.floor(y);
-
     const fx = x - ix;
     const fy = y - iy;
-
     const sx = fx * fx * (3 - 2 * fx);
     const sy = fy * fy * (3 - 2 * fy);
-
     const a = hashNoise(ix, iy);
     const b = hashNoise(ix + 1, iy);
     const c = hashNoise(ix, iy + 1);
@@ -311,21 +278,15 @@ function fbm(x, y) {
     return value;
 }
 
-/* =========================================================
-   REALISTIC PLANET SURFACE TEXTURES
-========================================================= */
-
 function createSurfaceMaps(definition) {
     const width = 1024;
     const height = 512;
-
     const colorCanvas = document.createElement("canvas");
     colorCanvas.width = width;
     colorCanvas.height = height;
 
     const colorContext = colorCanvas.getContext("2d");
     const image = colorContext.createImageData(width, height);
-
     const base = new THREE.Color(definition.base);
     const accent = new THREE.Color(definition.accent);
     const dark = new THREE.Color(definition.shadow);
@@ -338,17 +299,14 @@ function createSurfaceMaps(definition) {
         for (let x = 0; x < width; x++) {
             const u = x / width;
             const v = y / height;
-
             const n = fbm(u * 12, v * 8);
             const detail = fbm(u * 48, v * 30);
-
             let shade;
 
             if (definition.type === "bands") {
                 const band = Math.sin(
                     v * 95 + n * 9 + Math.sin(v * 17) * 2
                 );
-
                 const storms = Math.sin(u * 18 + n * 15) * 0.12;
                 shade = 0.45 + band * 0.18 + storms + n * 0.4;
             } else {
@@ -356,7 +314,6 @@ function createSurfaceMaps(definition) {
             }
 
             shade = THREE.MathUtils.clamp(shade, 0, 1);
-
             const mix = THREE.MathUtils.smoothstep(shade, 0.15, 0.85);
 
             let r = THREE.MathUtils.lerp(darkRGB[0], baseRGB[0], mix);
@@ -364,13 +321,11 @@ function createSurfaceMaps(definition) {
             let b = THREE.MathUtils.lerp(darkRGB[2], baseRGB[2], mix);
 
             const highlight = Math.max(0, detail - 0.58) * 0.7;
-
             r = THREE.MathUtils.lerp(r, accentRGB[0], highlight);
             g = THREE.MathUtils.lerp(g, accentRGB[1], highlight);
             b = THREE.MathUtils.lerp(b, accentRGB[2], highlight);
 
             const index = (y * width + x) * 4;
-
             image.data[index] = Math.round(r * 255);
             image.data[index + 1] = Math.round(g * 255);
             image.data[index + 2] = Math.round(b * 255);
@@ -448,7 +403,6 @@ function createSurfaceMaps(definition) {
             );
 
             const index = (y * width + x) * 4;
-
             bumpImage.data[index] = value;
             bumpImage.data[index + 1] = value;
             bumpImage.data[index + 2] = value;
@@ -465,10 +419,6 @@ function createSurfaceMaps(definition) {
     return { colorTexture, bumpTexture };
 }
 
-/* =========================================================
-   STAR FIELD
-========================================================= */
-
 const starGeometry = new THREE.BufferGeometry();
 const starPositions = [];
 const starColors = [];
@@ -483,6 +433,7 @@ const starPalette = [
 ];
 
 for (let i = 0; i < 10500; i++) {
+
     starPositions.push(
         (Math.random() - 0.5) * 1600,
         (Math.random() - 0.5) * 900,
@@ -520,10 +471,6 @@ const stars = new THREE.Points(
 );
 
 scene.add(stars);
-
-/* =========================================================
-   DISTANT STAR LAYERS
-========================================================= */
 
 const distantLayers = [];
 
@@ -564,45 +511,122 @@ createDistantLayer(1800, 1800, 0.65, 0x9abaff, 0.75);
 createDistantLayer(2200, 3500, 0.8, 0x7777ff, 0.55);
 createDistantLayer(2600, 6500, 1, 0x8dbaff, 0.4);
 
-/* =========================================================
-   GALAXY DUST
-========================================================= */
+const galaxyDust = new THREE.Group();
+galaxyDust.position.set(0, 0, -20);
+scene.add(galaxyDust);
 
-const dustGeometry = new THREE.BufferGeometry();
-const dustPositions = [];
+const ARM_COUNT = 4;
+const PARTICLE_COUNT = 14000;
+const galaxyPositions = [];
+const galaxyColors = [];
 
-for (let i = 0; i < 4000; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const radius = 12 + Math.random() * 70;
+const galaxyInner = new THREE.Color(0xffd8a0);
+const galaxyBlue = new THREE.Color(0x789aff);
+const galaxyPurple = new THREE.Color(0x9b70ff);
+const galaxyOuter = new THREE.Color(0x5268c9);
 
-    dustPositions.push(
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const arm = i % ARM_COUNT;
+    const radius = 3 + Math.pow(Math.random(), 0.72) * 100;
+
+    const angle = arm * Math.PI * 2 / ARM_COUNT + radius * 0.105 +
+        (Math.random() - 0.5) * (0.12 + radius * 0.004);
+
+    galaxyPositions.push(
         Math.cos(angle) * radius,
-        (Math.random() - 0.5) * 22,
-        -20 + Math.sin(angle) * radius
+        (Math.random() - 0.5) * (1.2 + radius * 0.045),
+        Math.sin(angle) * radius
     );
+
+    const color = new THREE.Color();
+
+    if (radius < 24) {
+        color.copy(galaxyInner).lerp(galaxyBlue, radius / 24);
+    } else if (radius < 65) {
+        color.copy(galaxyBlue).lerp(galaxyPurple, (radius - 24) / 41);
+    } else {
+        color.copy(galaxyPurple).lerp(galaxyOuter, (radius - 65) / 38);
+    }
+
+    color.multiplyScalar(0.72 + Math.random() * 0.55);
+    galaxyColors.push(color.r, color.g, color.b);
 }
 
-dustGeometry.setAttribute(
+const spiralGeometry = new THREE.BufferGeometry();
+
+spiralGeometry.setAttribute(
     "position",
-    new THREE.Float32BufferAttribute(dustPositions, 3)
+    new THREE.Float32BufferAttribute(galaxyPositions, 3)
 );
 
-const galaxyDust = new THREE.Points(
-    dustGeometry,
+spiralGeometry.setAttribute(
+    "color",
+    new THREE.Float32BufferAttribute(galaxyColors, 3)
+);
+
+const spiralStars = new THREE.Points(
+    spiralGeometry,
     new THREE.PointsMaterial({
-        color: 0x8197ff,
-        size: 0.36,
+        size: 0.65,
+        vertexColors: true,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.82,
+        sizeAttenuation: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+    })
+);
+
+galaxyDust.add(spiralStars);
+
+const fineDustPositions = [];
+const fineDustColors = [];
+
+for (let i = 0; i < 10000; i++) {
+    const arm = Math.floor(Math.random() * ARM_COUNT);
+    const radius = 8 + Math.random() * 92;
+
+    const angle = arm * Math.PI * 2 / ARM_COUNT + radius * 0.105 +
+        (Math.random() - 0.5) * 0.42;
+
+    fineDustPositions.push(
+        Math.cos(angle) * radius,
+        (Math.random() - 0.5) * (2 + radius * 0.05),
+        Math.sin(angle) * radius
+    );
+
+    const color = Math.random() > 0.5
+        ? new THREE.Color(0x8c91ff)
+        : new THREE.Color(0x5269bb);
+
+    fineDustColors.push(color.r, color.g, color.b);
+}
+
+const fineDustGeometry = new THREE.BufferGeometry();
+
+fineDustGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(fineDustPositions, 3)
+);
+
+fineDustGeometry.setAttribute(
+    "color",
+    new THREE.Float32BufferAttribute(fineDustColors, 3)
+);
+
+const fineDust = new THREE.Points(
+    fineDustGeometry,
+    new THREE.PointsMaterial({
+        size: 0.32,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.28,
+        sizeAttenuation: true,
         depthWrite: false
     })
 );
 
-scene.add(galaxyDust);
-
-/* =========================================================
-   NEBULA CLOUD TEXTURE
-========================================================= */
+galaxyDust.add(fineDust);
 
 function createNebulaTexture(color) {
     const size = 512;
@@ -611,7 +635,6 @@ function createNebulaTexture(color) {
     c.height = size;
 
     const ctx = c.getContext("2d");
-
     const image = ctx.createImageData(size, size);
     const rgb = new THREE.Color(color);
 
@@ -665,6 +688,7 @@ function addNebula(position, size, color, opacity, rotation = 0) {
     );
 
     plane.position.set(...position);
+
     plane.rotation.set(
         Math.random() * 0.3,
         Math.random() * 0.3,
@@ -681,10 +705,6 @@ addNebula([0, 24, -100], 110, "#1a8aff", 0.65, 0.7);
 addNebula([-5, -28, -60], 75, "#8a38d9", 0.6, -0.3);
 addNebula([65, 30, -120], 100, "#263dff", 0.45, 0.9);
 addNebula([-70, -25, -130], 110, "#8a38d9", 0.45, -0.7);
-
-/* =========================================================
-   PLANET DEFINITIONS
-========================================================= */
 
 const planetDefinitions = [
     {
@@ -762,10 +782,6 @@ const pointer = new THREE.Vector2();
 const planetGroup = new THREE.Group();
 scene.add(planetGroup);
 
-/* =========================================================
-   PLANET ATMOSPHERE SHADER
-========================================================= */
-
 function createAtmosphere(radius, color, intensity = 1) {
     return new THREE.Mesh(
         new THREE.SphereGeometry(radius, 64, 64),
@@ -814,10 +830,6 @@ function createAtmosphere(radius, color, intensity = 1) {
     );
 }
 
-/* =========================================================
-   PLANET CREATION
-========================================================= */
-
 function createPlanet(definition) {
     const group = new THREE.Group();
     group.position.set(...definition.position);
@@ -830,8 +842,8 @@ function createPlanet(definition) {
             map: maps.colorTexture,
             bumpMap: maps.bumpTexture,
             bumpScale: definition.type === "rocky" ? 0.12 : 0.045,
-            roughness: definition.type === "rocky" ? 0.92 : 0.72,
-            metalness: 0.04
+            roughness: definition.type === "rocky" ? 0.94 : 0.82,
+            metalness: 0.015
         })
     );
 
@@ -839,9 +851,9 @@ function createPlanet(definition) {
     group.add(sphere);
 
     const atmosphere = createAtmosphere(
-        definition.radius * 1.12,
+        definition.radius * 1.075,
         definition.atmosphere,
-        1.05
+        0.82
     );
 
     group.add(atmosphere);
@@ -851,7 +863,7 @@ function createPlanet(definition) {
         new THREE.MeshBasicMaterial({
             color: definition.color,
             transparent: true,
-            opacity: 0.035,
+            opacity: 0.022,
             side: THREE.BackSide,
             blending: THREE.AdditiveBlending,
             depthWrite: false
@@ -893,6 +905,10 @@ function createPlanet(definition) {
 
     group.add(moon);
 
+        })
+    );
+    group.add(moon);
+
     group.userData = {
         definition,
         sphere,
@@ -906,10 +922,6 @@ function createPlanet(definition) {
 }
 
 planetDefinitions.forEach(createPlanet);
-
-/* =========================================================
-   CENTRAL GALACTIC CORE
-========================================================= */
 
 const coreGroup = new THREE.Group();
 coreGroup.position.set(0, 0, -20);
@@ -953,8 +965,6 @@ const innerGlow = new THREE.Mesh(
 
 coreGroup.add(innerGlow);
 
-/* Accretion rings */
-
 const accretionRing1 = new THREE.Mesh(
     new THREE.TorusGeometry(5.8, 0.32, 12, 160),
     new THREE.MeshBasicMaterial({
@@ -981,10 +991,6 @@ const accretionRing2 = new THREE.Mesh(
 accretionRing2.rotation.x = 1.15;
 accretionRing2.rotation.y = 0.15;
 coreGroup.add(accretionRing2);
-
-/* =========================================================
-   CAMERA ORBIT AND ZOOM
-========================================================= */
 
 let activePlanet = null;
 let flight = null;
@@ -1039,10 +1045,6 @@ canvas.addEventListener("wheel", event => {
         MAX_ZOOM_DISTANCE
     );
 }, { passive: false });
-
-/* =========================================================
-   CAMERA FLIGHT
-========================================================= */
 
 function smoothStep(t) {
     return t * t * (3 - 2 * t);
@@ -1153,7 +1155,6 @@ function updateCameraFlight() {
 
         if (wasReturning) {
             activePlanet = null;
-
             currentLookAt.copy(initialLookAt);
 
             const returnOffset = camera.position.clone().sub(initialLookAt);
@@ -1183,10 +1184,6 @@ function updateCameraFlight() {
     }
 }
 
-/* =========================================================
-   HTML HELPERS
-========================================================= */
-
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -1206,20 +1203,14 @@ function headerMarkup(definition, title, intro) {
         <div class="panel-kicker reveal-item" style="--delay:0ms">
             GALACTIC ARCHIVE / ${definition.number}
         </div>
-
         <h2 class="reveal-item" style="--delay:130ms">
             ${title}
         </h2>
-
         <p class="panel-intro reveal-item" style="--delay:250ms">
             ${intro}
         </p>
     `;
 }
-
-/* =========================================================
-   PROJECT GALLERY
-========================================================= */
 
 function renderProjects(definition) {
     const cards = portfolio.projects.map((project, index) => `
@@ -1243,7 +1234,6 @@ function renderProjects(definition) {
             'Ideas into <span>Reality.</span>',
             'Explore the projects and technology concepts I have worked on. Select a holographic project card to discover more.'
         )}
-
         <div class="project-gallery">${cards}</div>
     `;
 }
@@ -1265,24 +1255,19 @@ function showProjectDetail(index) {
             <button class="detail-back" id="detail-back">
                 ← BACK TO PROJECTS
             </button>
-
             <div class="panel-kicker">PROJECT FILE / 0${index + 1}</div>
             <h2>${escapeHTML(project.name)}</h2>
-
             <p class="panel-intro">
                 ${escapeHTML(project.category)}
             </p>
-
             <div class="content-card">
                 <h3>THE CONCEPT</h3>
                 <p>${escapeHTML(project.details)}</p>
             </div>
-
             <div class="detail-section">
                 <h3>KEY FEATURES</h3>
                 <ul>${features}</ul>
             </div>
-
             <div class="detail-section">
                 <h3>TECHNOLOGIES</h3>
                 <div class="detail-tags">${tags}</div>
@@ -1294,10 +1279,6 @@ function showProjectDetail(index) {
         panelContent.innerHTML = renderProjects(activePlanet);
     });
 }
-
-/* =========================================================
-   SKILLS
-========================================================= */
 
 function renderSkills(definition) {
     const groups = {};
@@ -1334,10 +1315,6 @@ function renderSkills(definition) {
     `;
 }
 
-/* =========================================================
-   EDUCATION
-========================================================= */
-
 function renderEducation(definition) {
     const items = portfolio.education.map((item, index) => `
         <div class="timeline-item reveal-item" style="--delay:${cardDelay(index, 400)}">
@@ -1361,10 +1338,6 @@ function renderEducation(definition) {
     `;
 }
 
-/* =========================================================
-   ACHIEVEMENTS
-========================================================= */
-
 function renderAchievements(definition) {
     const cards = portfolio.achievements.map((item, index) => `
         <article class="trophy-card reveal-item" style="--delay:${cardDelay(index, 400)}">
@@ -1384,10 +1357,6 @@ function renderAchievements(definition) {
     `;
 }
 
-/* =========================================================
-   CERTIFICATIONS
-========================================================= */
-
 function renderCertifications(definition) {
     const cards = portfolio.certifications.map((certificate, index) => `
         <article class="certificate-card reveal-item" style="--delay:${cardDelay(index, 400)}">
@@ -1402,21 +1371,16 @@ function renderCertifications(definition) {
     return `
         ${headerMarkup(
             definition,
+
             'The Certificate <span>Vault.</span>',
             'A collection of learning experiences reflecting my interest in software development, AI and emerging technologies.'
         )}
-
         <div class="certificate-grid">${cards}</div>
-
         <p class="panel-intro reveal-item" style="--delay:1150ms;margin-top:22px">
             SIX RECORDED COURSE ENTRIES · CONTINUOUS LEARNING
         </p>
     `;
 }
-
-/* =========================================================
-   CENTRAL CORE — CONNECT WITH ME
-========================================================= */
 
 function renderConnect(definition) {
     const cards = socialProfiles.map((profile, index) => `
@@ -1433,12 +1397,10 @@ function renderConnect(definition) {
             <span class="social-profile-icon">
                 ${escapeHTML(profile.icon)}
             </span>
-
             <div class="social-profile-info">
                 <h3>${escapeHTML(profile.name)}</h3>
                 <p>${escapeHTML(profile.subtitle)}</p>
             </div>
-
             <span class="social-profile-arrow">↗</span>
         </a>
     `).join("");
@@ -1449,11 +1411,9 @@ function renderConnect(definition) {
             'Beyond the <span>Galaxy.</span>',
             'Every connection opens a new possibility. Explore my digital profiles and connect with me.'
         )}
-
         <div class="social-profile-grid">
             ${cards}
         </div>
-
         <div class="content-card reveal-item" style="--delay:900ms;margin-top:28px">
             <h3>LET'S BUILD SOMETHING EXTRAORDINARY</h3>
             <p>
@@ -1463,10 +1423,6 @@ function renderConnect(definition) {
         </div>
     `;
 }
-
-/* =========================================================
-   PLANET PANEL
-========================================================= */
 
 function showPlanetPanel(definition) {
     if (!panel || !panelContent) return;
@@ -1494,10 +1450,6 @@ function showPlanetPanel(definition) {
     panel.setAttribute("aria-hidden", "false");
     panelContent.scrollTop = 0;
 }
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
 
 document.querySelectorAll(".planet-nav button").forEach(button => {
     button.addEventListener("click", () => {
@@ -1529,10 +1481,6 @@ panelContent?.addEventListener("keydown", event => {
     event.preventDefault();
     showProjectDetail(Number(card.dataset.project));
 });
-
-/* =========================================================
-   360 DEGREE ORBIT
-========================================================= */
 
 let pointerDown = false;
 let dragged = false;
@@ -1607,10 +1555,6 @@ canvas.addEventListener("lostpointercapture", () => {
     pointerDown = false;
 });
 
-/* =========================================================
-   PLANET AND CENTRAL CORE CLICK DETECTION
-========================================================= */
-
 canvas.addEventListener("click", event => {
     if (dragged || activePlanet || flight) return;
 
@@ -1648,10 +1592,6 @@ canvas.addEventListener("click", event => {
         startCameraFlight(definition);
     }
 });
-
-/* =========================================================
-   METEOR CURSOR
-========================================================= */
 
 const meteorContext = meteorCanvas?.getContext("2d");
 
@@ -1745,10 +1685,6 @@ function drawMeteorTrail() {
     }
 }
 
-/* =========================================================
-   TOAST
-========================================================= */
-
 let toastTimer;
 
 function showToast(message) {
@@ -1766,10 +1702,6 @@ function showToast(message) {
 
 showToast("DRAG TO ORBIT · SCROLL TO EXPLORE SPACE");
 
-/* =========================================================
-   MOTION TOGGLE
-========================================================= */
-
 let reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
@@ -1782,6 +1714,7 @@ if (motionButton) {
     motionButton.setAttribute("aria-pressed", String(reducedMotion));
 
     const label = motionButton.querySelector(".motion-label");
+
     if (label) {
         label.textContent = reducedMotion ? "MOTION OFF" : "MOTION ON";
     }
@@ -1804,10 +1737,6 @@ motionButton?.addEventListener("click", () => {
     );
 });
 
-/* =========================================================
-   RESIZE
-========================================================= */
-
 function resize() {
     const width = window.innerWidth;
     const height = window.innerHeight;
@@ -1819,6 +1748,7 @@ function resize() {
     composer.setSize(width, height);
 
     const pixelRatio = Math.min(window.devicePixelRatio, 1.75);
+
     renderer.setPixelRatio(pixelRatio);
     composer.setPixelRatio(pixelRatio);
 
@@ -1826,10 +1756,6 @@ function resize() {
 }
 
 window.addEventListener("resize", resize);
-
-/* =========================================================
-   ANIMATION LOOP
-========================================================= */
 
 const clock = new THREE.Clock();
 
@@ -1874,6 +1800,7 @@ function animate() {
     accretionRing2.rotation.z -= reducedMotion ? 0.00008 : 0.00035;
 
     const pulse = 1 + Math.sin(elapsed * 1.5) * 0.045;
+
     coreGlow.scale.setScalar(pulse);
     innerGlow.scale.setScalar(1 + Math.sin(elapsed * 2) * 0.025);
 
@@ -1884,10 +1811,6 @@ function animate() {
     composer.render();
 }
 
-/* =========================================================
-   START
-========================================================= */
-
 camera.lookAt(initialLookAt);
 currentLookAt.copy(initialLookAt);
 
@@ -1897,7 +1820,8 @@ console.log("Cinematic space portfolio initialized.");
 console.log("Five enhanced planets loaded.");
 console.log("Central Connect With Me core loaded.");
 console.log("Four social profiles connected.");
-console.log("Procedural surface maps enabled.");
+console.log("Procedural planetary surface maps enabled.");
+console.log("Four-arm spiral galaxy and dust lanes enabled.");
 console.log("Atmospheric shaders enabled.");
 console.log("Nebula cloud layers enabled.");
 console.log("Cinematic bloom enabled.");
