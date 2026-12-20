@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,51 +6,144 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050713" />
   <meta name="description" content="The interactive space portfolio of Gusiri Krishna Kowshik." />
+
   <title>Gusiri Krishna Kowshik | Beyond the Ordinary</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <canvas id="space"></canvas>
   <canvas id="meteor-canvas" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
+
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Return to universe"><span class="brand-mark">✦</span><span>GK<span class="brand-dot">.</span></span></a>
-    <div class="top-status"><span class="status-dot"></span> PERSONAL UNIVERSE <span class="status-sep">/</span> 01</div>
-    <button class="sound-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Toggle reduced motion"><span>✧</span><span class="motion-label">MOTION ON</span></button>
+    <a class="brand" href="#home" aria-label="Return to universe">
+      <span class="brand-mark">✦</span>
+      <span>GK<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="top-status">
+      <span class="status-dot"></span>
+      PERSONAL UNIVERSE
+      <span class="status-sep">/</span> 01
+    </div>
+
+    <button class="sound-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Toggle reduced motion">
+      <span>✧</span>
+      <span class="motion-label">MOTION ON</span>
+    </button>
   </header>
 
   <main id="home" class="home-ui">
     <section class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-line"></span> EXPLORER • BUILDER • DREAMER</p>
+      <p class="eyebrow">
+        <span class="eyebrow-line"></span>
+        EXPLORER • BUILDER • DREAMER
+      </p>
+
       <h1>Gusiri Krishna<br><span>Kowshik</span></h1>
-      <p class="hero-subtitle">Curiosity is my launchpad. Technology is my universe.</p>
+
+      <p class="hero-subtitle">
+        Curiosity is my launchpad. Technology is my universe.
+      </p>
+
       <div class="hero-actions">
-        <button class="primary-btn" id="explore-btn" type="button">EXPLORE MY UNIVERSE <span>↗</span></button>
-        <span class="scroll-hint"><span class="mouse-icon"></span> DRAG TO ORBIT · SCROLL TO ZOOM</span>
+        <button class="primary-btn" id="explore-btn" type="button">
+          EXPLORE MY UNIVERSE <span>↗</span>
+        </button>
+
+        <span class="scroll-hint">
+          <span class="mouse-icon"></span>
+          DRAG TO ORBIT · SCROLL TO ZOOM
+        </span>
       </div>
     </section>
-    <div class="planet-hint" id="planet-hint"><span class="hint-cross">+</span><span>SELECT A PLANET TO BEGIN YOUR JOURNEY</span></div>
+
+    <div class="planet-hint" id="planet-hint">
+      <span class="hint-cross">+</span>
+      <span>SELECT A PLANET TO BEGIN YOUR JOURNEY</span>
+    </div>
+
     <nav class="planet-nav" aria-label="Explore portfolio planets">
-      <button data-planet="projects"><i class="nav-orb orb-projects"></i><span>PROJECTS</span><small>01</small></button>
-      <button data-planet="skills"><i class="nav-orb orb-skills"></i><span>SKILLS</span><small>02</small></button>
-      <button data-planet="education"><i class="nav-orb orb-education"></i><span>EDUCATION</span><small>03</small></button>
-      <button data-planet="achievements"><i class="nav-orb orb-achievements"></i><span>ACHIEVEMENTS</span><small>04</small></button>
-      <button data-planet="certifications"><i class="nav-orb orb-certifications"></i><span>CERTIFICATIONS</span><small>05</small></button>
+      <button data-planet="projects">
+        <i class="nav-orb orb-projects"></i>
+        <span>PROJECTS</span>
+        <small>01</small>
+      </button>
+
+      <button data-planet="skills">
+        <i class="nav-orb orb-skills"></i>
+        <span>SKILLS</span>
+        <small>02</small>
+      </button>
+
+      <button data-planet="education">
+        <i class="nav-orb orb-education"></i>
+        <span>EDUCATION</span>
+        <small>03</small>
+      </button>
+
+      <button data-planet="achievements">
+        <i class="nav-orb orb-achievements"></i>
+        <span>ACHIEVEMENTS</span>
+        <small>04</small>
+      </button>
+
+      <button data-planet="certifications">
+        <i class="nav-orb orb-certifications"></i>
+        <span>CERTIFICATIONS</span>
+        <small>05</small>
+      </button>
     </nav>
-    <div class="universe-coordinates"><span>GALACTIC SECTOR</span><b>GK-2026</b><span class="coord-divider"></span><span>STATUS</span><b>EXPLORABLE</b></div>
+
+    <div class="universe-coordinates">
+      <span>GALACTIC SECTOR</span>
+      <b>GK-2026</b>
+      <span class="coord-divider"></span>
+      <span>STATUS</span>
+      <b>EXPLORABLE</b>
+    </div>
   </main>
 
   <section class="planet-panel" id="planet-panel" aria-hidden="true">
-    <div class="panel-topline"><span id="panel-index">PLANET 01 / 05</span><span class="panel-live"><i></i> SIGNAL ACQUIRED</span></div>
-    <button class="close-panel" id="close-panel" type="button" aria-label="Return to galaxy">× <span>RETURN TO GALAXY</span></button>
+    <div class="panel-topline">
+      <span id="panel-index">PLANET 01 / 05</span>
+      <span class="panel-live"><i></i> SIGNAL ACQUIRED</span>
+    </div>
+
+    <button class="close-panel" id="close-panel" type="button" aria-label="Return to galaxy">
+      × <span>RETURN TO GALAXY</span>
+    </button>
+
     <div class="panel-content" id="panel-content"></div>
-    <div class="panel-bottom"><span>GUSIRI KRISHNA KOWSHIK</span><span>KEEP EXPLORING <b>✦</b></span></div>
+
+    <div class="panel-bottom">
+      <span>GUSIRI KRISHNA KOWSHIK</span>
+      <span>KEEP EXPLORING <b>✦</b></span>
+    </div>
   </section>
-  <div class="flight-overlay" id="flight-overlay"><span id="flight-label">APPROACHING DESTINATION</span><i></i></div>
+
+  <div class="flight-overlay" id="flight-overlay">
+    <span id="flight-label">APPROACHING DESTINATION</span>
+    <i></i>
+  </div>
+
   <div class="toast" id="toast">DRAG TO ROTATE THE UNIVERSE</div>
+
   <script type="module" src="script.js"></script>
 </body>
 </html>
