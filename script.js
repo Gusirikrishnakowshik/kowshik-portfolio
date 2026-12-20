@@ -1221,78 +1221,152 @@ function headerMarkup(definition, title, intro) {
    PROJECT GALLERY
 ========================================================= */
 
+
 function renderProjects(definition) {
-    const cards = portfolio.projects.map((project, index) => `
-        <article
-            class="project-card reveal-item"
-            style="--delay:${cardDelay(index, 380)}"
-            data-project="${index}"
-            tabindex="0"
-            role="button"
-        >
-            <span class="project-number">PROJECT / 0${index + 1}</span>
-            <h3>${escapeHTML(project.name)}</h3>
+    const projects = definition.items || [];
+
+    if (!projects.length) {
+        return `<div class="project-lab"><p>No projects to display yet.</p></div>`;
+    }
+
+    const featured = projects[0];
+
+    const otherProjects = projects.slice(1).map((project, index) => `
+        <button class="project-lab-card reveal-item"
+                type="button"
+                data-project="${index + 1}"
+                style="--card-delay:${(index + 1) * 80}ms">
+            <span class="project-lab-card-index">
+                ${(index + 2).toString().padStart(2, "0")}
+            </span>
+            <span class="project-lab-card-arrow">↗</span>
+            <span class="project-lab-card-category">
+                ${escapeHTML(project.category || "PROJECT CONCEPT")}
+            </span>
+            <h3>${escapeHTML(project.title)}</h3>
             <p>${escapeHTML(project.description)}</p>
-            <span class="project-arrow">↗</span>
-        </article>
+            <span class="project-lab-card-action">EXPLORE PROJECT</span>
+        </button>
     `).join("");
 
     return `
-        ${headerMarkup(
-            definition,
-            'Ideas into <span>Reality.</span>',
-            'Explore the projects and technology concepts I have worked on. Select a holographic project card to discover more.'
-        )}
+        <div class="project-lab">
+            <div class="project-lab-heading">
+                <span class="panel-kicker">01 / INNOVATION LAB</span>
+                <h2>Ideas into <span>Innovation.</span></h2>
+                <p>A collection of technology-driven projects and concepts.</p>
+            </div>
 
-        <div class="project-gallery">${cards}</div>
-    `;
-}
+            <button class="project-lab-hero reveal-item"
+                    type="button"
+                    data-project="0">
+                <div class="project-lab-hero-content">
+                    <span class="project-lab-feature-label">
+                        ✦ FEATURED PROJECT
+                    </span>
+                    <span class="project-lab-hero-number">PROJECT 01</span>
+                    <h3>${escapeHTML(featured.title)}</h3>
+                    <p>${escapeHTML(featured.description)}</p>
 
-function showProjectDetail(index) {
-    const project = portfolio.projects[index];
-    if (!project) return;
+                    <div class="project-lab-feature-tags">
+                        <span>CLASSROOM ATTENDANCE</span>
+                        <span>INDIVIDUAL ATTENDANCE</span>
+                        <span>AI-ASSISTED WORKFLOW</span>
+                    </div>
 
-    const tags = project.technologies.map(tag =>
-        `<span>${escapeHTML(tag)}</span>`
-    ).join("");
+                    <span class="project-lab-explore">
+                        EXPLORE PROJECT <span>↗</span>
+                    </span>
+                </div>
 
-    const features = project.features.map(feature =>
-        `<li>${escapeHTML(feature)}</li>`
-    ).join("");
-
-    panelContent.innerHTML = `
-        <div class="detail-view">
-            <button class="detail-back" id="detail-back">
-                ← BACK TO PROJECTS
+                <div class="project-lab-visual" aria-hidden="true">
+                    <div class="project-lab-orbit orbit-one"></div>
+                    <div class="project-lab-orbit orbit-two"></div>
+                    <div class="project-lab-orbit orbit-three"></div>
+                    <div class="project-lab-core">AI</div>
+                    <span class="project-lab-node node-one">FACE</span>
+                    <span class="project-lab-node node-two">DATA</span>
+                    <span class="project-lab-node node-three">SYNC</span>
+                </div>
             </button>
 
-            <div class="panel-kicker">PROJECT FILE / 0${index + 1}</div>
-            <h2>${escapeHTML(project.name)}</h2>
-
-            <p class="panel-intro">
-                ${escapeHTML(project.category)}
-            </p>
-
-            <div class="content-card">
-                <h3>THE CONCEPT</h3>
-                <p>${escapeHTML(project.details)}</p>
+            <div class="project-lab-section-heading">
+                <span>02 / THE COLLECTION</span>
+                <span>${otherProjects.length.toString().padStart(2, "0")} EXPERIMENTS</span>
             </div>
 
-            <div class="detail-section">
-                <h3>KEY FEATURES</h3>
-                <ul>${features}</ul>
-            </div>
-
-            <div class="detail-section">
-                <h3>TECHNOLOGIES</h3>
-                <div class="detail-tags">${tags}</div>
+            <div class="project-lab-grid">
+                ${otherProjects}
             </div>
         </div>
     `;
+}
 
-    $("#detail-back").addEventListener("click", () => {
-        panelContent.innerHTML = renderProjects(activePlanet);
+
+function showProjectDetail(index) {
+    const project = portfolio.projects.items[index];
+
+    if (!project) return;
+
+    const features = (project.features || []).map(feature => `
+        <div class="project-detail-feature">
+            <span class="project-detail-check">✦</span>
+            <p>${escapeHTML(feature)}</p>
+        </div>
+    `).join("");
+
+    const technologies = (project.tech || []).map(technology => `
+        <span class="detail-tag">${escapeHTML(technology)}</span>
+    `).join("");
+
+    panelContent.innerHTML = `
+        <div class="detail-view project-detail-view">
+            <button class="detail-back" type="button" id="project-back">
+                ← BACK TO PROJECTS
+            </button>
+
+            <div class="project-detail-hero">
+                <span class="panel-kicker">
+                    PROJECT ${(index + 1).toString().padStart(2, "0")}
+                    / ${index === 0 ? "FEATURED" : "CONCEPT"}
+                </span>
+
+                <h2>${escapeHTML(project.title)}</h2>
+                <p>${escapeHTML(project.description)}</p>
+            </div>
+
+            <section class="project-detail-section">
+                <span class="panel-kicker">01 / OVERVIEW</span>
+                <h3>About this project</h3>
+                <p>${escapeHTML(project.details || project.description)}</p>
+            </section>
+
+            ${features ? `
+                <section class="project-detail-section">
+                    <span class="panel-kicker">02 / CAPABILITIES</span>
+                    <h3>Key features</h3>
+                    <div class="project-detail-features">
+                        ${features}
+                    </div>
+                </section>
+            ` : ""}
+
+            <section class="project-detail-section">
+                <span class="panel-kicker">03 / TECHNOLOGY</span>
+                <h3>Technology stack</h3>
+                <div class="detail-tags">
+                    ${technologies}
+                </div>
+            </section>
+        </div>
+    `;
+
+    $("#project-back")?.addEventListener("click", () => {
+        panelContent.innerHTML = renderProjects(portfolio.projects);
+        panelContent.scrollTop = 0;
     });
+
+    panelContent.scrollTop = 0;
 }
 
 /* =========================================================
