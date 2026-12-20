@@ -7,7 +7,7 @@ import { UnrealBloomPass } from "https://cdn.jsdelivr.net/npm/three@0.160.0/exam
 /* =========================================================
    GUSIRI KRISHNA KOWSHIK
    CINEMATIC SPACE PORTFOLIO
-   UNIVERSE REALISM UPGRADE — VERSION 2
+   SIX DESTINATIONS — CENTRAL CONNECTION CORE
 ========================================================= */
 
 const $ = selector => document.querySelector(selector);
@@ -26,7 +26,7 @@ if (!canvas) {
 }
 
 /* =========================================================
-   PORTFOLIO DATA — PRESERVED
+   PORTFOLIO DATA
 ========================================================= */
 
 const portfolio = {
@@ -155,6 +155,48 @@ const portfolio = {
         { title: "Privacy and Security in Online Social Media", provider: "NPTEL", symbol: "⬡" }
     ]
 };
+
+/* =========================================================
+   CENTRAL CORE — SOCIAL PROFILES
+========================================================= */
+
+const connectionDefinition = {
+    id: "connect",
+    name: "Connect With Me",
+    number: "06",
+    radius: 2.8
+};
+
+const socialProfiles = [
+    {
+        name: "GitHub",
+        subtitle: "Explore my projects and code",
+        icon: "⌘",
+        color: "#ffffff",
+        url: "https://github.com/Gusirikrishnakowshik"
+    },
+    {
+        name: "LinkedIn",
+        subtitle: "Let's connect professionally",
+        icon: "in",
+        color: "#60a5fa",
+        url: "https://www.linkedin.com/in/gusiri-krishna-kowshik-a5a714374/"
+    },
+    {
+        name: "LeetCode",
+        subtitle: "My coding and problem-solving journey",
+        icon: "</>",
+        color: "#fbbf24",
+        url: "https://leetcode.com/u/GusiriKrishnaKowshik_2006/"
+    },
+    {
+        name: "HackerRank",
+        subtitle: "Explore my programming profile",
+        icon: "H",
+        color: "#4ade80",
+        url: "https://www.hackerrank.com/profile/24A31A44H7_"
+    }
+];
 
 /* =========================================================
    THREE.JS INITIALIZATION
@@ -338,7 +380,6 @@ function createSurfaceMaps(definition) {
 
     colorContext.putImageData(image, 0, 0);
 
-    /* Add storm structures to gas planets */
     if (definition.type === "bands") {
         for (let i = 0; i < 12; i++) {
             const x = Math.random() * width;
@@ -360,7 +401,6 @@ function createSurfaceMaps(definition) {
         }
     }
 
-    /* Add crater-like structures to rocky planets */
     if (definition.type === "rocky") {
         for (let i = 0; i < 180; i++) {
             const x = Math.random() * width;
@@ -392,7 +432,6 @@ function createSurfaceMaps(definition) {
     colorTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     colorTexture.wrapS = THREE.RepeatWrapping;
 
-    /* Generate a procedural bump map */
     const bumpCanvas = document.createElement("canvas");
     bumpCanvas.width = width;
     bumpCanvas.height = height;
@@ -821,7 +860,6 @@ function createPlanet(definition) {
 
     group.add(outerGlow);
 
-    /* Individual planetary ring */
     if (definition.id === "projects" || definition.id === "achievements") {
         const ring = new THREE.Mesh(
             new THREE.TorusGeometry(
@@ -843,7 +881,6 @@ function createPlanet(definition) {
         group.add(ring);
     }
 
-    /* Small orbiting moon */
     const moon = new THREE.Mesh(
         new THREE.SphereGeometry(definition.radius * 0.12, 32, 32),
         new THREE.MeshStandardMaterial({
@@ -869,907 +906,3 @@ function createPlanet(definition) {
 }
 
 planetDefinitions.forEach(createPlanet);
-
-/* =========================================================
-   CENTRAL GALACTIC CORE
-========================================================= */
-
-const coreGroup = new THREE.Group();
-coreGroup.position.set(0, 0, -20);
-scene.add(coreGroup);
-
-const core = new THREE.Mesh(
-    new THREE.SphereGeometry(2.8, 96, 96),
-    new THREE.MeshBasicMaterial({
-        color: 0xc3d7ff
-    })
-);
-
-coreGroup.add(core);
-
-const coreGlow = new THREE.Mesh(
-    new THREE.SphereGeometry(5.5, 64, 64),
-    new THREE.MeshBasicMaterial({
-        color: 0x555fff,
-        transparent: true,
-        opacity: 0.16,
-        blending: THREE.AdditiveBlending,
-        side: THREE.BackSide,
-        depthWrite: false
-    })
-);
-
-coreGroup.add(coreGlow);
-
-const innerGlow = new THREE.Mesh(
-    new THREE.SphereGeometry(3.7, 64, 64),
-    new THREE.MeshBasicMaterial({
-        color: 0x9cbdff,
-        transparent: true,
-        opacity: 0.22,
-        blending: THREE.AdditiveBlending,
-        side: THREE.BackSide,
-        depthWrite: false
-    })
-);
-
-coreGroup.add(innerGlow);
-
-/* Accretion rings */
-const accretionRing1 = new THREE.Mesh(
-    new THREE.TorusGeometry(5.8, 0.32, 12, 160),
-    new THREE.MeshBasicMaterial({
-        color: 0x667cff,
-        transparent: true,
-        opacity: 0.35,
-        blending: THREE.AdditiveBlending
-    })
-);
-
-accretionRing1.rotation.x = 1.25;
-coreGroup.add(accretionRing1);
-
-const accretionRing2 = new THREE.Mesh(
-    new THREE.TorusGeometry(7.4, 0.12, 8, 180),
-    new THREE.MeshBasicMaterial({
-        color: 0x9b6cff,
-        transparent: true,
-        opacity: 0.3,
-        blending: THREE.AdditiveBlending
-    })
-);
-
-accretionRing2.rotation.x = 1.15;
-accretionRing2.rotation.y = 0.15;
-coreGroup.add(accretionRing2);
-
-/* =========================================================
-   CAMERA ORBIT AND ZOOM
-========================================================= */
-
-let activePlanet = null;
-let flight = null;
-
-const initialLookAt = new THREE.Vector3(0, 0, -15);
-const currentLookAt = initialLookAt.clone();
-
-const initialOffset = camera.position.clone().sub(initialLookAt);
-const initialSpherical = new THREE.Spherical().setFromVector3(initialOffset);
-
-let orbitTheta = initialSpherical.theta;
-let orbitPhi = initialSpherical.phi;
-
-let targetTheta = orbitTheta;
-let targetPhi = orbitPhi;
-
-let zoomDistance = initialSpherical.radius;
-let zoomTarget = zoomDistance;
-
-const MIN_ZOOM_DISTANCE = 25;
-const MAX_ZOOM_DISTANCE = 180;
-const ZOOM_SENSITIVITY = 0.0012;
-const ORBIT_SENSITIVITY = 0.005;
-
-function updateFreeZoom() {
-    if (activePlanet || flight) return;
-
-    zoomDistance += (zoomTarget - zoomDistance) * 0.075;
-    orbitTheta += (targetTheta - orbitTheta) * 0.12;
-    orbitPhi += (targetPhi - orbitPhi) * 0.12;
-
-    const offset = new THREE.Vector3().setFromSphericalCoords(
-        zoomDistance,
-        orbitPhi,
-        orbitTheta
-    );
-
-    camera.position.copy(currentLookAt).add(offset);
-    camera.lookAt(currentLookAt);
-}
-
-canvas.addEventListener("wheel", event => {
-    if (activePlanet || flight) return;
-
-    event.preventDefault();
-
-    zoomTarget *= Math.exp(event.deltaY * ZOOM_SENSITIVITY);
-
-    zoomTarget = THREE.MathUtils.clamp(
-        zoomTarget,
-        MIN_ZOOM_DISTANCE,
-        MAX_ZOOM_DISTANCE
-    );
-}, { passive: false });
-
-/* =========================================================
-   CAMERA FLIGHT
-========================================================= */
-
-function smoothStep(t) {
-    return t * t * (3 - 2 * t);
-}
-
-function startCameraFlight(definition) {
-    if (flight || activePlanet) return;
-
-    const group = planetObjects.find(
-        p => p.userData.definition.id === definition.id
-    );
-
-    if (!group) return;
-
-    activePlanet = definition;
-
-    const target = new THREE.Vector3();
-    group.getWorldPosition(target);
-
-    const direction = new THREE.Vector3(0.16, 0.10, 1).normalize();
-
-    const destination = target.clone().add(
-        direction.multiplyScalar(definition.radius * 4.1)
-    );
-
-    flight = {
-        startPosition: camera.position.clone(),
-        startLookAt: currentLookAt.clone(),
-        endPosition: destination,
-        endLookAt: target,
-        started: performance.now(),
-        duration: 2700,
-        returning: false
-    };
-
-    flightLabel.textContent =
-        `APPROACHING ${definition.name.toUpperCase()}`;
-
-    flightOverlay.classList.add("active");
-    heroCopy?.classList.add("hidden");
-
-    document.querySelectorAll(".planet-nav button").forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.planet === definition.id
-        );
-    });
-
-    showToast("DESTINATION LOCKED");
-}
-
-function returnToGalaxy() {
-    if (flight || !activePlanet) return;
-
-    panel.classList.remove("open");
-    panel.setAttribute("aria-hidden", "true");
-
-    flight = {
-        startPosition: camera.position.clone(),
-        startLookAt: currentLookAt.clone(),
-        endPosition: new THREE.Vector3(0, 8, 55),
-        endLookAt: initialLookAt.clone(),
-        started: performance.now(),
-        duration: 2100,
-        returning: true
-    };
-
-    flightLabel.textContent = "RETURNING TO THE GALAXY";
-    flightOverlay.classList.add("active");
-}
-
-function updateCameraFlight() {
-    if (!flight) return;
-
-    const elapsed = performance.now() - flight.started;
-    const raw = Math.min(elapsed / flight.duration, 1);
-    const t = smoothStep(raw);
-
-    camera.position.lerpVectors(
-        flight.startPosition,
-        flight.endPosition,
-        t
-    );
-
-    currentLookAt.lerpVectors(
-        flight.startLookAt,
-        flight.endLookAt,
-        t
-    );
-
-    camera.lookAt(currentLookAt);
-
-    if (raw >= 1) {
-        const wasReturning = flight.returning;
-        flight = null;
-
-        flightOverlay.classList.remove("active");
-
-        if (wasReturning) {
-            activePlanet = null;
-
-            currentLookAt.copy(initialLookAt);
-
-            const returnOffset = camera.position.clone().sub(initialLookAt);
-
-            const returnSpherical = new THREE.Spherical()
-                .setFromVector3(returnOffset);
-
-            orbitTheta = returnSpherical.theta;
-            orbitPhi = returnSpherical.phi;
-
-            targetTheta = orbitTheta;
-            targetPhi = orbitPhi;
-
-            zoomDistance = returnSpherical.radius;
-            zoomTarget = zoomDistance;
-
-            heroCopy?.classList.remove("hidden");
-
-            document.querySelectorAll(".planet-nav button").forEach(button => {
-                button.classList.remove("active");
-            });
-
-            showToast("WELCOME BACK TO THE GALAXY");
-        } else if (activePlanet) {
-            showPlanetPanel(activePlanet);
-        }
-    }
-}
-
-/* =========================================================
-   HTML HELPERS
-========================================================= */
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[character]);
-}
-
-function cardDelay(index, start = 380) {
-    return `${start + index * 110}ms`;
-}
-
-function headerMarkup(definition, title, intro) {
-    return `
-        <div class="panel-kicker reveal-item" style="--delay:0ms">
-            GALACTIC ARCHIVE / ${definition.number}
-        </div>
-
-        <h2 class="reveal-item" style="--delay:130ms">
-            ${title}
-        </h2>
-
-        <p class="panel-intro reveal-item" style="--delay:250ms">
-            ${intro}
-        </p>
-    `;
-}
-
-/* =========================================================
-   PROJECT GALLERY
-========================================================= */
-
-function renderProjects(definition) {
-    const cards = portfolio.projects.map((project, index) => `
-        <article
-            class="project-card reveal-item"
-            style="--delay:${cardDelay(index, 380)}"
-            data-project="${index}"
-            tabindex="0"
-            role="button"
-        >
-            <span class="project-number">PROJECT / 0${index + 1}</span>
-            <h3>${escapeHTML(project.name)}</h3>
-            <p>${escapeHTML(project.description)}</p>
-            <span class="project-arrow">↗</span>
-        </article>
-    `).join("");
-
-    return `
-        ${headerMarkup(
-            definition,
-            'Ideas into <span>Reality.</span>',
-            'Explore the projects and technology concepts I have worked on. Select a holographic project card to discover more.'
-        )}
-
-        <div class="project-gallery">${cards}</div>
-    `;
-}
-
-function showProjectDetail(index) {
-    const project = portfolio.projects[index];
-    if (!project) return;
-
-    const tags = project.technologies.map(tag =>
-        `<span>${escapeHTML(tag)}</span>`
-    ).join("");
-
-    const features = project.features.map(feature =>
-        `<li>${escapeHTML(feature)}</li>`
-    ).join("");
-
-    panelContent.innerHTML = `
-        <div class="detail-view">
-            <button class="detail-back" id="detail-back">
-                ← BACK TO PROJECTS
-            </button>
-
-            <div class="panel-kicker">PROJECT FILE / 0${index + 1}</div>
-            <h2>${escapeHTML(project.name)}</h2>
-
-            <p class="panel-intro">
-                ${escapeHTML(project.category)}
-            </p>
-
-            <div class="content-card">
-                <h3>THE CONCEPT</h3>
-                <p>${escapeHTML(project.details)}</p>
-            </div>
-
-            <div class="detail-section">
-                <h3>KEY FEATURES</h3>
-                <ul>${features}</ul>
-            </div>
-
-            <div class="detail-section">
-                <h3>TECHNOLOGIES</h3>
-                <div class="detail-tags">${tags}</div>
-            </div>
-        </div>
-    `;
-
-    $("#detail-back").addEventListener("click", () => {
-        panelContent.innerHTML = renderProjects(activePlanet);
-    });
-}
-
-/* =========================================================
-   SKILLS
-========================================================= */
-
-function renderSkills(definition) {
-    const groups = {};
-
-    portfolio.skills.forEach(skill => {
-        if (!groups[skill.group]) groups[skill.group] = [];
-        groups[skill.group].push(skill.name);
-    });
-
-    let delay = 360;
-
-    const content = Object.entries(groups).map(([group, skills]) => {
-        const skillTags = skills.map(skill => `
-            <span class="skill-orb">${escapeHTML(skill)}</span>
-        `).join("");
-
-        delay += 150;
-
-        return `
-            <div class="reveal-item" style="--delay:${delay}ms">
-                <div class="panel-kicker">${escapeHTML(group)}</div>
-                <div class="skill-grid">${skillTags}</div>
-            </div>
-        `;
-    }).join("");
-
-    return `
-        ${headerMarkup(
-            definition,
-            'My Skill <span>Constellation.</span>',
-            'Programming languages, technical knowledge and tools that form my learning journey.'
-        )}
-        ${content}
-    `;
-}
-
-/* =========================================================
-   EDUCATION
-========================================================= */
-
-function renderEducation(definition) {
-    const items = portfolio.education.map((item, index) => `
-        <div class="timeline-item reveal-item" style="--delay:${cardDelay(index, 400)}">
-            <div class="panel-kicker">${escapeHTML(item.year)}</div>
-            <h3>${escapeHTML(item.title)}</h3>
-            <p>${escapeHTML(item.subtitle)}</p>
-            <p>${escapeHTML(item.detail)}</p>
-            <p style="color:#c4adff;margin-top:8px">
-                ${escapeHTML(item.score)}
-            </p>
-        </div>
-    `).join("");
-
-    return `
-        ${headerMarkup(
-            definition,
-            'The Journey of <span>Learning.</span>',
-            'Every milestone represents a step forward in my academic and technical journey.'
-        )}
-        <div class="timeline">${items}</div>
-    `;
-}
-
-/* =========================================================
-   ACHIEVEMENTS
-========================================================= */
-
-function renderAchievements(definition) {
-    const cards = portfolio.achievements.map((item, index) => `
-        <article class="trophy-card reveal-item" style="--delay:${cardDelay(index, 400)}">
-            <span class="trophy-icon">${item.icon}</span>
-            <h3>${escapeHTML(item.title)}</h3>
-            <p>${escapeHTML(item.detail)}</p>
-        </article>
-    `).join("");
-
-    return `
-        ${headerMarkup(
-            definition,
-            'Moments of <span>Achievement.</span>',
-            'Hackathons, recognition, collaboration and experiences that continue to shape my growth.'
-        )}
-        <div class="trophy-grid">${cards}</div>
-    `;
-}
-
-/* =========================================================
-   CERTIFICATIONS
-========================================================= */
-
-function renderCertifications(definition) {
-    const cards = portfolio.certifications.map((certificate, index) => `
-        <article class="certificate-card reveal-item" style="--delay:${cardDelay(index, 400)}">
-            <div class="certificate-icon">${certificate.symbol}</div>
-            <div>
-                <h3>${escapeHTML(certificate.title)}</h3>
-                <p>${escapeHTML(certificate.provider)}</p>
-            </div>
-        </article>
-    `).join("");
-
-    return `
-        ${headerMarkup(
-            definition,
-            'The Certificate <span>Vault.</span>',
-            'A collection of learning experiences reflecting my interest in software development, AI and emerging technologies.'
-        )}
-
-        <div class="certificate-grid">${cards}</div>
-
-        <p class="panel-intro reveal-item" style="--delay:1150ms;margin-top:22px">
-            SIX RECORDED COURSE ENTRIES · CONTINUOUS LEARNING
-        </p>
-    `;
-}
-
-/* =========================================================
-   PLANET PANEL
-========================================================= */
-
-function showPlanetPanel(definition) {
-    if (!panel || !panelContent) return;
-
-    const renderers = {
-        projects: renderProjects,
-        skills: renderSkills,
-        education: renderEducation,
-        achievements: renderAchievements,
-        certifications: renderCertifications
-    };
-
-    const rendererFunction = renderers[definition.id];
-    if (!rendererFunction) return;
-
-    $("#panel-index").textContent =
-        `PLANET ${definition.number} / 05`;
-
-    panelContent.innerHTML = rendererFunction(definition);
-    panel.classList.add("open");
-    panel.setAttribute("aria-hidden", "false");
-    panelContent.scrollTop = 0;
-}
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-document.querySelectorAll(".planet-nav button").forEach(button => {
-    button.addEventListener("click", () => {
-        const definition = planetDefinitions.find(
-            planet => planet.id === button.dataset.planet
-        );
-
-        if (definition) startCameraFlight(definition);
-    });
-});
-
-$("#explore-btn")?.addEventListener("click", () => {
-    startCameraFlight(planetDefinitions[0]);
-});
-
-$("#close-panel")?.addEventListener("click", returnToGalaxy);
-
-panelContent?.addEventListener("click", event => {
-    const card = event.target.closest("[data-project]");
-    if (card) showProjectDetail(Number(card.dataset.project));
-});
-
-panelContent?.addEventListener("keydown", event => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-
-    const card = event.target.closest("[data-project]");
-    if (!card) return;
-
-    event.preventDefault();
-    showProjectDetail(Number(card.dataset.project));
-});
-
-/* =========================================================
-   360 DEGREE ORBIT
-========================================================= */
-
-let pointerDown = false;
-let dragged = false;
-
-let previousMouseX = 0;
-let previousMouseY = 0;
-let pointerStartX = 0;
-let pointerStartY = 0;
-
-canvas.style.touchAction = "none";
-
-canvas.addEventListener("pointerdown", event => {
-    if (activePlanet || flight) return;
-
-    pointerDown = true;
-    dragged = false;
-
-    previousMouseX = event.clientX;
-    previousMouseY = event.clientY;
-
-    pointerStartX = event.clientX;
-    pointerStartY = event.clientY;
-
-    canvas.setPointerCapture?.(event.pointerId);
-});
-
-canvas.addEventListener("pointermove", event => {
-    const dx = event.clientX - previousMouseX;
-    const dy = event.clientY - previousMouseY;
-
-    if (pointerDown && !activePlanet && !flight) {
-        const totalMovement = Math.hypot(
-            event.clientX - pointerStartX,
-            event.clientY - pointerStartY
-        );
-
-        if (totalMovement > 5) {
-            dragged = true;
-
-            targetTheta -= dx * ORBIT_SENSITIVITY;
-
-            targetPhi = THREE.MathUtils.clamp(
-                targetPhi + dy * ORBIT_SENSITIVITY,
-                0.02,
-                Math.PI - 0.02
-            );
-        }
-    }
-
-    previousMouseX = event.clientX;
-    previousMouseY = event.clientY;
-
-    pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-    pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
-});
-
-function stopOrbitPointer(event) {
-    pointerDown = false;
-
-    if (
-        event &&
-        canvas.hasPointerCapture?.(event.pointerId)
-    ) {
-        canvas.releasePointerCapture(event.pointerId);
-    }
-}
-
-canvas.addEventListener("pointerup", stopOrbitPointer);
-canvas.addEventListener("pointercancel", stopOrbitPointer);
-
-canvas.addEventListener("lostpointercapture", () => {
-    pointerDown = false;
-});
-
-canvas.addEventListener("click", event => {
-    if (dragged || activePlanet || flight) return;
-
-    pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-    pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
-    raycaster.setFromCamera(pointer, camera);
-
-    const hits = raycaster.intersectObjects(planetMeshes, false);
-
-    if (hits.length) {
-        const id = hits[0].object.userData.planetId;
-
-        const definition = planetDefinitions.find(
-            planet => planet.id === id
-        );
-
-        if (definition) startCameraFlight(definition);
-    }
-});
-
-/* =========================================================
-   METEOR CURSOR
-========================================================= */
-
-const meteorContext = meteorCanvas?.getContext("2d");
-
-let meteorWidth = window.innerWidth;
-let meteorHeight = window.innerHeight;
-
-const cursorTrail = [];
-
-function resizeMeteorCanvas() {
-    if (!meteorCanvas || !meteorContext) return;
-
-    const dpr = Math.min(window.devicePixelRatio, 2);
-
-    meteorWidth = window.innerWidth;
-    meteorHeight = window.innerHeight;
-
-    meteorCanvas.width = meteorWidth * dpr;
-    meteorCanvas.height = meteorHeight * dpr;
-
-    meteorCanvas.style.width = `${meteorWidth}px`;
-    meteorCanvas.style.height = `${meteorHeight}px`;
-
-    meteorContext.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-resizeMeteorCanvas();
-
-window.addEventListener("pointermove", event => {
-    cursorTrail.push({
-        x: event.clientX,
-        y: event.clientY,
-        life: 1
-    });
-
-    if (cursorTrail.length > 28) cursorTrail.shift();
-});
-
-function drawMeteorTrail() {
-    if (!meteorContext) return;
-
-    meteorContext.clearRect(0, 0, meteorWidth, meteorHeight);
-
-    for (let i = cursorTrail.length - 1; i >= 0; i--) {
-        const point = cursorTrail[i];
-
-        point.life -= 0.035;
-
-        if (point.life <= 0) {
-            cursorTrail.splice(i, 1);
-            continue;
-        }
-
-        const alpha = point.life * 0.7;
-        const radius = 1 + point.life * 4;
-
-        meteorContext.beginPath();
-        meteorContext.fillStyle = `rgba(103,234,255,${alpha})`;
-        meteorContext.shadowBlur = 16;
-        meteorContext.shadowColor = "#67eaff";
-
-        meteorContext.arc(
-            point.x,
-            point.y,
-            radius,
-            0,
-            Math.PI * 2
-        );
-
-        meteorContext.fill();
-    }
-
-    meteorContext.shadowBlur = 0;
-
-    if (cursorTrail.length > 1) {
-        meteorContext.beginPath();
-        meteorContext.moveTo(cursorTrail[0].x, cursorTrail[0].y);
-
-        for (let i = 1; i < cursorTrail.length; i++) {
-            meteorContext.lineTo(
-                cursorTrail[i].x,
-                cursorTrail[i].y
-            );
-        }
-
-        meteorContext.strokeStyle = "rgba(103,234,255,.35)";
-        meteorContext.lineWidth = 2;
-        meteorContext.shadowBlur = 15;
-        meteorContext.shadowColor = "#67eaff";
-        meteorContext.stroke();
-        meteorContext.shadowBlur = 0;
-    }
-}
-
-/* =========================================================
-   TOAST
-========================================================= */
-
-let toastTimer;
-
-function showToast(message) {
-    if (!toast) return;
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2400);
-}
-
-showToast("DRAG TO ORBIT · SCROLL TO EXPLORE SPACE");
-
-/* =========================================================
-   MOTION TOGGLE
-========================================================= */
-
-let reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-document.body.classList.toggle("reduce-motion", reducedMotion);
-
-const motionButton = $("#motion-toggle");
-
-if (motionButton) {
-    motionButton.setAttribute("aria-pressed", String(reducedMotion));
-
-    const label = motionButton.querySelector(".motion-label");
-    if (label) {
-        label.textContent = reducedMotion ? "MOTION OFF" : "MOTION ON";
-    }
-}
-
-motionButton?.addEventListener("click", () => {
-    reducedMotion = !reducedMotion;
-
-    document.body.classList.toggle("reduce-motion", reducedMotion);
-    motionButton.setAttribute("aria-pressed", String(reducedMotion));
-
-    const label = motionButton.querySelector(".motion-label");
-
-    if (label) {
-        label.textContent = reducedMotion ? "MOTION OFF" : "MOTION ON";
-    }
-
-    showToast(
-        reducedMotion ? "REDUCED MOTION ENABLED" : "MOTION ENABLED"
-    );
-});
-
-/* =========================================================
-   RESIZE
-========================================================= */
-
-function resize() {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
-    composer.setSize(width, height);
-
-    const pixelRatio = Math.min(window.devicePixelRatio, 1.75);
-    renderer.setPixelRatio(pixelRatio);
-    composer.setPixelRatio(pixelRatio);
-
-    resizeMeteorCanvas();
-}
-
-window.addEventListener("resize", resize);
-
-/* =========================================================
-   ANIMATION LOOP
-========================================================= */
-
-const clock = new THREE.Clock();
-
-function animate() {
-    requestAnimationFrame(animate);
-
-    const elapsed = clock.getElapsedTime();
-
-    planetObjects.forEach((group, index) => {
-        const data = group.userData;
-
-        data.sphere.rotation.y += reducedMotion ? 0.00015 : 0.0015;
-
-        data.moon.position.set(
-            Math.cos(elapsed * 0.7 + index) * data.definition.radius * 1.65,
-            0,
-            Math.sin(elapsed * 0.7 + index) * data.definition.radius * 1.65
-        );
-
-        group.position.y =
-            data.initialY +
-            Math.sin(elapsed * 0.45 + index * 1.5) *
-            (reducedMotion ? 0.04 : 0.22);
-    });
-
-    stars.rotation.y += reducedMotion ? 0.000015 : 0.00008;
-    galaxyDust.rotation.y += reducedMotion ? 0.00002 : 0.00012;
-
-    distantLayers.forEach((layer, index) => {
-        layer.rotation.y += (index + 1) * 0.000006;
-    });
-
-    nebulaObjects.forEach((nebula, index) => {
-        nebula.rotation.z += reducedMotion ? 0.000002 : 0.000008 * (index % 2 ? 1 : -1);
-    });
-
-    core.rotation.y += reducedMotion ? 0.0002 : 0.001;
-
-    accretionRing1.rotation.z += reducedMotion ? 0.0001 : 0.0005;
-    accretionRing2.rotation.z -= reducedMotion ? 0.00008 : 0.00035;
-
-    const pulse = 1 + Math.sin(elapsed * 1.5) * 0.045;
-    coreGlow.scale.setScalar(pulse);
-    innerGlow.scale.setScalar(1 + Math.sin(elapsed * 2) * 0.025);
-
-    updateFreeZoom();
-    updateCameraFlight();
-    drawMeteorTrail();
-
-    composer.render();
-}
-
-/* =========================================================
-   START
-========================================================= */
-
-camera.lookAt(initialLookAt);
-currentLookAt.copy(initialLookAt);
-
-animate();
-
-console.log("Cinematic space portfolio initialized.");
-console.log("Five enhanced planets loaded.");
-console.log("Procedural surface maps enabled.");
-console.log("Atmospheric shaders enabled.");
-console.log("Nebula cloud layers enabled.");
-console.log("Cinematic bloom enabled.");
